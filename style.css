@@ -136,3 +136,16 @@ td.preis .statt{display:block;font-size:.7em}
 .demo span{display:block;margin-top:.4rem}
 .demo:hover span,.demo:focus-visible span{text-decoration:underline}
 .kann{font-size:.95rem;margin-top:.4rem}
+/* Handy-Kopf kompakt (23.12.2026): Menü einzeilig zum Wischen, Quittung knapper; Tippflächen bleiben ≥ 44 px */
+@media(max-width:600px){
+ header.kopf .innen{gap:0;padding-top:.6rem;padding-bottom:.2rem}
+ header.kopf nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 2.5rem);margin:0 -1.25rem;padding:0 1.25rem .2rem;gap:0 1.1rem}
+ header.kopf nav::-webkit-scrollbar{display:none}
+ header.kopf nav a{flex:none;white-space:nowrap;padding:.55rem 0}
+ .start .innen{gap:1.6rem;padding-top:2rem;padding-bottom:2.4rem}
+ .knoepfe{gap:.8rem;margin-top:1.3rem}
+ .quittung{padding:1rem 1.2rem 1.6rem;transform:rotate(1deg)}
+ .quittung dl{margin-top:.5rem}
+ .quittung dl div{padding:.3rem 0}
+ .quittung div:not(.total)>dt{font-size:1.05rem;line-height:1.4}
+}
