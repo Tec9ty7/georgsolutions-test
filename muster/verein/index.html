@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Turnverein Musterwil – Muster einer Webseite mit Verwaltung</title>
-<meta name="description" content="Muster von Georg Solutions: Vereinsseite, deren Texte und Bilder der Verein selbst ändert. Erfundener Verein.">
+<meta name="description" content="Turnverein Musterwil: Trainingszeiten aller sechs Riegen, Agenda und Neuigkeiten. Probetraining ohne Anmeldung. Erfundener Verein, Muster von Georg Solutions.">
 <style>
 :root{--kobalt:#1e3a9e;--kobalt-d:#14286e;--pink:#c2185b;--pink-h:#e0457f;--halle:#f3f5fb;--linie:#cfd6ec;--text:#1a1f33;--grau:#4a5068;--weiss:#fff}
 *{box-sizing:border-box}
@@ -9,8 +9,8 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--halle);color:var(--text);font:400 1.06rem/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;overflow-wrap:break-word}
 a{color:var(--kobalt)}
 :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
-.muster{background:#20232c;color:#fff;font-size:.92rem;text-align:center;padding:.55rem 1rem}
-.muster a{color:#ffb3cf}
+.muster{background:#1f1f1f;color:#fff;font-size:.95rem;text-align:center;padding:.55rem 1rem}
+.muster a{color:#ffd77a}
 .sprung{position:absolute;left:-999px}.sprung:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:20}
 header{background:var(--kobalt);color:#fff}
 .kopf{max-width:68rem;margin:0 auto;padding:.9rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center;justify-content:space-between}
@@ -114,7 +114,7 @@ footer a{color:#fff}
 <script>(function(){var d=document.getElementById("vorschau-hinweis");try{if(sessionStorage.getItem("vh"))return;sessionStorage.setItem("vh","1")}catch(e){}d.showModal()})();</script>
 
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
-<div class="muster">Muster von Georg Solutions – erfundener Verein, Beispiel für das Paket <a href="../../webseiten.html#verwaltung">«Mit Verwaltung»</a>. Die Demo zeigt, wie Sie Texte selbst ändern; bei Ihnen läuft die Seite mit WordPress (anmelden, ändern, speichern). Mit KI erstellt. <a href="../../webseiten.html#beispiele">Zurück zu den Beispielen</a></div>
+<div class="muster">Muster von <a href="../../webseiten.html">Georg Solutions</a>: erfundener Betrieb, Beispiel für das Paket <a href="../../webseiten.html#verwaltung">«Mit Verwaltung»</a>. Mit KI erstellt.</div>
 
 <div class="leiste" id="leiste" role="toolbar" aria-label="Bearbeitungsleiste">
  <div class="innen">
@@ -130,7 +130,7 @@ footer a{color:#fff}
 
 <header>
  <div class="kopf">
-  <a class="logo" href="#start"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#fff"/><circle cx="13" cy="21" r="6" fill="none" stroke="#c2185b" stroke-width="3"/><circle cx="25" cy="21" r="6" fill="none" stroke="#1e3a9e" stroke-width="3"/><path d="M13 15V6M25 15V6" stroke="#1e3a9e" stroke-width="2"/></svg><span>TV Musterwil<small>Turnverein seit 1921</small></span></a>
+  <a class="logo" href="#start"><svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="18" fill="#fff"/><circle cx="13" cy="21" r="6" fill="none" stroke="#c2185b" stroke-width="3"/><circle cx="25" cy="21" r="6" fill="none" stroke="#1e3a9e" stroke-width="3"/><path d="M13 15V6M25 15V6" stroke="#1e3a9e" stroke-width="2"/></svg><span>TV Musterwil<small>Turnverein</small></span></a>
   <nav aria-label="Hauptnavigation"><ul><li><a href="#neuigkeiten">Neuigkeiten</a></li><li><a href="#training">Trainingszeiten</a></li><li><a href="#kontakt">Kontakt</a></li></ul></nav>
  </div>
 </header>
@@ -141,7 +141,7 @@ footer a{color:#fff}
   <div>
    <span class="kennung" style="color:#ffb3cf" data-edit>Turnen in Musterwil</span>
    <h1 data-edit>Von der Muki-Stunde bis zur Männerriege.</h1>
-   <p data-edit>Rund 180 Mitglieder turnen bei uns in sechs Riegen. Ein Probetraining ist jederzeit möglich, ohne Anmeldung.</p>
+   <p data-edit>Sechs Riegen für Kinder, Jugendliche und Erwachsene. Kommen Sie zu einem Probetraining, ohne Anmeldung.</p>
    <div class="zeile"><a class="knopf hell" href="#training">Trainingszeiten</a><button type="button" class="knopf" id="selbst-oben" aria-controls="leiste">So ändern Sie selbst</button></div>
   </div>
   <svg class="ringe" viewBox="0 0 340 300" aria-hidden="true">
@@ -160,7 +160,7 @@ footer a{color:#fff}
 <section aria-labelledby="t-selbst">
  <div class="selbst">
   <svg viewBox="0 0 54 54" aria-hidden="true"><rect x="3" y="8" width="40" height="40" rx="5" fill="#e6ebff"/><path d="M12 20h22M12 28h16M12 36h10" stroke="#1e3a9e" stroke-width="3"/><path d="M30 44l2-8 16-16 6 6-16 16z" fill="#c2185b"/></svg>
-  <div><h2 id="t-selbst">Diese Seite pflegt der Verein selbst</h2><p>Neue Meldung, geänderte Trainingszeit, anderes Bild: Das erledigt die Aktuarin am Handy, ohne Programmierkenntnisse. Probieren Sie es hier aus.</p></div>
+  <div><h2 id="t-selbst">Diese Seite pflegt der Verein selbst</h2><p>Neue Meldung, geänderte Trainingszeit, anderes Bild: Das erledigt die Aktuarin am Handy, ohne Programmierkenntnisse. Probieren Sie es hier aus. Auf Ihrer Seite läuft das mit WordPress: anmelden, ändern, speichern.</p></div>
   <button type="button" class="knopf" id="selbst-mitte" aria-controls="leiste">So ändern Sie selbst</button>
  </div>
 </section>
@@ -172,7 +172,7 @@ footer a{color:#fff}
   <div id="liste">
    <article class="meldung">
     <svg class="bild" viewBox="0 0 88 88" aria-hidden="true"><use href="#motiv-1"/></svg>
-    <div><time data-edit>14. Dezember 2026</time><h3 data-edit>Chlausturnen mit 60 Kindern</h3><p data-edit>Die Jugi und das Kinderturnen zeigten den Eltern ihre Postenläufe. Danke allen Helferinnen und Helfern für Lebkuchen und Punsch.</p><button type="button" class="bildtausch">Bild wechseln</button></div>
+    <div><time data-edit>14. Dezember 2026</time><h3 data-edit>Chlausturnen der Jugi</h3><p data-edit>Die Jugi und das Kinderturnen zeigten den Eltern ihre Postenläufe. Danke allen Helferinnen und Helfern für Lebkuchen und Punsch.</p><button type="button" class="bildtausch">Bild wechseln</button></div>
    </article>
    <article class="meldung">
     <svg class="bild" viewBox="0 0 88 88" aria-hidden="true"><use href="#motiv-2"/></svg>
@@ -212,16 +212,16 @@ footer a{color:#fff}
  <h2 id="t-kontakt">Kontakt</h2>
  <p class="unter" data-edit>Fragen zum Probetraining beantwortet die Leiterin oder der Leiter der Riege. Alles andere der Vorstand.</p>
  <div class="kontakt">
-  <div class="karte"><h3>Turnverein Musterwil</h3><address data-edit>Musterweg 12<br>4599 Musterwil</address><p data-edit>E-Mail: info@tv-musterwil.example</p></div>
+  <div class="karte"><h3>Turnverein Musterwil</h3><address data-edit>Musterweg 12<br>4599 Musterwil</address><p>Telefon <a href="tel:0320000000">032 000 00 00</a><br>E-Mail <a href="mailto:info@tv-musterwil.example">info@tv-musterwil.example</a></p></div>
   <div class="karte"><h3>Mitglied werden</h3><p data-edit>Zweimal schnuppern, dann entscheiden. Der Jahresbeitrag beträgt CHF 60 für Kinder und CHF 120 für Erwachsene.</p></div>
  </div>
 </section>
 </main>
 
 <footer><div class="innen">
- <p>Gestaltungsbeispiel von Georg Solutions, mit KI-Unterstützung erstellt. Erfundener Verein.</p>
- <p><a href="../../webseiten.html#beispiele">Zurück zu den Beispielen</a></p>
-</div> <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a></footer>
+ <p>Turnverein Musterwil (erfunden), Musterweg 12, 4599 Musterwil · <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a> · <a href="../../webseiten.html#beispiele">Zurück zu den Beispielen</a></p>
+ <p>Gestaltungsbeispiel von Georg Solutions, mit KI-Unterstützung erstellt. Diese Seite verwendet keine Cookies.</p>
+</div></footer>
 
 <div class="meldung-hinweis" id="hinweis" role="status" aria-live="polite"></div>
 

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Hofladen Sonnenhalde – Muster eines kleinen Online-Shops</title>
+<title>Hofladen Sonnenhalde, Musterwil – Muster eines kleinen Online-Shops</title>
+<meta name="description" content="Hofladen Sonnenhalde in Musterwil: Eier, Honig, Saft und Käse online bestellen, am Freitag abholen oder am Samstag liefern lassen. Erfundener Betrieb.">
 <style>
 :root{--braun:#4a2f17;--gelb:#f0b429;--creme:#fdf8ee;--rot:#b5432c;--text:#2b2118;--leise:#6b5b4b}
 *{box-sizing:border-box}
@@ -21,6 +22,10 @@ header .w{display:flex;justify-content:space-between;align-items:center;padding-
 .hero .w{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center;padding-top:3rem;padding-bottom:3rem}
 .hero p{font-size:1.2rem;color:var(--leise);max-width:30em}
 .marken{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.kopf{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;justify-content:flex-end}
+.tel{color:var(--braun);font-weight:700;text-decoration:none;border-bottom:2px solid var(--gelb);white-space:nowrap}
+.knopf{display:inline-block;margin-top:1.2rem;background:var(--braun);color:#fff;padding:.8rem 1.4rem;border-radius:2rem;text-decoration:none;font-weight:600}
+.knopf:hover{background:#2f1d0e}
 .marken span{background:#fff;border:1px solid #ead9b8;border-radius:2rem;padding:.3rem .8rem;font-size:.95rem}
 .sonne{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--gelb) 0 34%,#f6cf6b 35% 52%,#fae5b0 53% 70%,transparent 71%)}
 section{padding:3rem 0}
@@ -44,7 +49,9 @@ dialog li{display:flex;justify-content:space-between;padding:.4rem 0;border-bott
 .summe{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem}
 .hinweis{font-size:.95rem;color:var(--rot);min-height:1.5em}
 footer{background:var(--braun);color:#e8d9c2;padding:2rem 0;font-size:.95rem}
+footer a{color:#f6e3c4}
 @media(max-width:800px){.hero .w,.raster,.info3{grid-template-columns:1fr}.sonne{max-width:14rem}}
+@media(max-width:520px){.sonne{display:none}}
 </style></head><body>
 <dialog id="vorschau-hinweis" aria-labelledby="vh-titel" style="max-width:28rem;border:0;border-radius:12px;padding:1.6rem;font:17px/1.5 'Segoe UI',system-ui,sans-serif;color:#123f4d;box-shadow:0 10px 40px rgba(0,0,0,.35)">
 <h2 id="vh-titel" style="margin:0 0 .6rem;font-size:1.3rem">Noch nicht live geschaltet</h2>
@@ -53,33 +60,34 @@ footer{background:var(--braun);color:#e8d9c2;padding:2rem 0;font-size:.95rem}
 </dialog>
 <script>(function(){var d=document.getElementById("vorschau-hinweis");try{if(sessionStorage.getItem("vh"))return;sessionStorage.setItem("vh","1")}catch(e){}d.showModal()})();</script>
 
-<div class="muster">Muster von <a href="../../webseiten.html">Georg Solutions</a>: erfundener Betrieb, keine echten Produkte, keine Bestellung möglich. Beispiel für das Paket <a href="../../webseiten.html#shop">«Kleiner Shop»</a>. Mit KI erstellt.</div>
+<div class="muster">Muster von <a href="../../webseiten.html">Georg Solutions</a>: erfundener Betrieb, Beispiel für das Paket <a href="../../webseiten.html#shop">«Kleiner Shop»</a>. Mit KI erstellt.</div>
 <header><div class="w"><a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="#f0b429"/><g stroke="#f0b429" stroke-width="2"><path d="M13 1v4M13 21v4M1 13h4M21 13h4M4.5 4.5l2.8 2.8M18.7 18.7l2.8 2.8M4.5 21.5l2.8-2.8M18.7 7.3l2.8-2.8"/></g></svg>Hofladen Sonnenhalde</a>
-<button class="korb" type="button" onclick="zeigeKorb()">Warenkorb<span id="anzahl">0</span></button></div></header>
+<span class="kopf"><a class="tel" href="tel:0320000000">032 000 00 00</a><button class="korb" type="button" onclick="zeigeKorb()">Warenkorb<span id="anzahl">0</span></button></span></div></header>
 <main>
 <div class="hero"><div class="w">
-<div><h1>Frisch vom Hof in Langendorf</h1>
-<p>Eier, Honig, Saft und Käse aus eigener Produktion. Online bestellen, am Freitag abholen oder bequem liefern lassen.</p>
+<div><h1>Frisch vom Hof in Musterwil</h1>
+<p>Eier, Honig, Saft und Käse vom eigenen Hof. Bis Donnerstagabend bestellen, am Freitag abholen oder am Samstag liefern lassen.</p>
+<a class="knopf" href="#produkte">Zu den Produkten</a>
 <div class="marken"><span>Bezahlen mit TWINT oder Karte</span><span>Abholung gratis</span><span>Lieferung ab CHF 40 gratis</span></div></div>
 <div class="sonne" role="img" aria-label="Zeichnung einer Sonne"></div>
 </div></div>
 
 <section style="background:#fff"><div class="w">
-<h2>Diese Woche im Hofladen</h2>
+<h2 id="produkte">Diese Woche im Hofladen</h2>
 <div class="raster" id="raster"></div>
 </div></section>
 
 <section><div class="w info3">
-<div><h3>So bestellen Sie</h3><p>Produkte in den Warenkorb legen, Abholung oder Lieferung wählen, mit TWINT oder Karte bezahlen.</p></div>
-<div><h3>Abholung</h3><p>Freitag 14–18 Uhr am Hof, Musterhof 3, 4513 Langendorf.</p></div>
-<div><h3>Lieferung</h3><p>In Langendorf, Solothurn und Bellach am Samstagmorgen. Unter CHF 40 kostet sie CHF 6.</p></div>
+<div><h3>So bestellen Sie</h3><p>Produkte in den Warenkorb legen, Abholung oder Lieferung wählen, mit TWINT oder Karte bezahlen. Fragen beantworten wir unter <a href="tel:0320000000">032 000 00 00</a>.</p></div>
+<div><h3>Abholung</h3><p>Freitag 14–18 Uhr am Hof, Musterhof 3, 4599 Musterwil.</p></div>
+<div><h3>Lieferung</h3><p>In Musterwil und den Nachbardörfern am Samstagmorgen. Ab CHF 40 gratis, sonst CHF 6.</p></div>
 </div></section>
 </main>
 <dialog id="korb" aria-labelledby="kt"><h2 id="kt" style="font-size:1.6rem">Ihr Warenkorb</h2><ul id="liste"></ul>
 <div class="summe"><span>Total inkl. MWST</span><span id="summe">CHF 0.00</span></div>
 <p class="hinweis" id="hinweis" role="status"></p>
 <div class="zeile"><button class="add" type="button" onclick="document.getElementById('hinweis').textContent='Muster: Hier käme die Bezahlung mit TWINT oder Karte. Es wird nichts bestellt.'">Zur Kasse</button><button class="korb" type="button" onclick="document.getElementById('korb').close()">Schliessen</button></div></dialog>
-<footer><div class="w">Hofladen Sonnenhalde (erfunden), Musterhof 3, 4513 Langendorf · <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a> · AGB · Preise in CHF inkl. MWST</div></footer>
+<footer><div class="w">Hofladen Sonnenhalde (erfunden), Musterhof 3, 4599 Musterwil · Preise in CHF inkl. MWST · <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a> · <a href="../../webseiten.html#beispiele">Zurück zu den Beispielen</a><br>Gestaltungsbeispiel von Georg Solutions, mit KI-Unterstützung erstellt. Diese Seite verwendet keine Cookies.</div></footer>
 <script>
 const ic={ei:'<ellipse cx="38" cy="55" rx="14" ry="18" fill="#fff" stroke="#c9a46b" stroke-width="3"/><ellipse cx="64" cy="57" rx="14" ry="18" fill="#f8ecd6" stroke="#c9a46b" stroke-width="3"/>',
 honig:'<rect x="32" y="30" width="36" height="44" rx="8" fill="#f0b429"/><rect x="30" y="24" width="40" height="10" rx="3" fill="#4a2f17"/><path d="M40 50h20" stroke="#fff" stroke-width="3"/>',
@@ -87,7 +95,7 @@ saft:'<path d="M42 20h16v12l6 10v38H36V42l6-10z" fill="#e9a23b" stroke="#4a2f17"
 konfi:'<rect x="32" y="36" width="36" height="38" rx="6" fill="#b5432c"/><rect x="30" y="28" width="40" height="10" rx="2" fill="#fff" stroke="#b5432c" stroke-width="2"/>',
 kartoffel:'<ellipse cx="40" cy="58" rx="16" ry="12" fill="#c99a5b"/><ellipse cx="62" cy="52" rx="14" ry="11" fill="#d8ad6c"/><circle cx="36" cy="55" r="1.8" fill="#7a5a30"/><circle cx="64" cy="50" r="1.8" fill="#7a5a30"/>',
 kaese:'<path d="M28 66l44-26v26z" fill="#f6cf6b" stroke="#c9a46b" stroke-width="3"/><circle cx="56" cy="58" r="4" fill="#e7b74d"/><circle cx="44" cy="62" r="3" fill="#e7b74d"/>'};
-const p=[['ei','Freilandeier','6 Stück, von unseren Hühnern',4.8,'#fdf1dc'],['honig','Blütenhonig','500 g, aus Langendorf',14,'#fff4d6'],['saft','Apfelsaft','1 Liter, naturtrüb',4.5,'#fbe9d4'],['konfi','Zwetschgenkonfitüre','300 g, selbst eingekocht',7.5,'#f9e1da'],['kartoffel','Kartoffeln','2 kg, festkochend',5.9,'#f3e8d6'],['kaese','Bergkäse','ca. 300 g, 8 Monate gereift',12.9,'#fdf3d3']];
+const p=[['ei','Freilandeier','6 Stück, von unseren Hühnern',4.8,'#fdf1dc'],['honig','Blütenhonig','500 g, von unseren Bienen',14,'#fff4d6'],['saft','Apfelsaft','1 Liter, naturtrüb',4.5,'#fbe9d4'],['konfi','Zwetschgenkonfitüre','300 g, selbst eingekocht',7.5,'#f9e1da'],['kartoffel','Kartoffeln','2 kg, festkochend',5.9,'#f3e8d6'],['kaese','Bergkäse','ca. 300 g, 8 Monate gereift',12.9,'#fdf3d3']];
 const korb={};const chf=x=>'CHF '+x.toFixed(2);
 document.getElementById('raster').innerHTML=p.map((x,i)=>`<article class="produkt"><div class="bild" style="background:${x[4]}"><svg viewBox="0 0 100 100" width="55%" aria-hidden="true">${ic[x[0]]}</svg></div><div class="info"><h3>${x[1]}</h3><p>${x[2]}</p><div class="zeile"><span class="preis">${chf(x[3])}</span><button class="add" type="button" onclick="dazu(${i})" aria-label="${x[1]} in den Warenkorb">In den Korb</button></div></div></article>`).join('');
 function dazu(i){korb[i]=(korb[i]||0)+1;document.getElementById('anzahl').textContent=Object.values(korb).reduce((a,b)=>a+b,0)}
