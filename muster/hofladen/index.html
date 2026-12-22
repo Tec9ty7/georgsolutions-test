@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Hofladen Sonnenhalde – Muster eines kleinen Online-Shops</title>
+<style>
+:root{--braun:#4a2f17;--gelb:#f0b429;--creme:#fdf8ee;--rot:#b5432c;--text:#2b2118;--leise:#6b5b4b}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.1rem/1.6 "Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--creme)}
+h1,h2,h3{margin:0;line-height:1.1;color:var(--braun)}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,6vw,4.2rem)}
+h2{font-family:Georgia,serif;font-size:clamp(1.7rem,3.4vw,2.4rem)}
+a{color:var(--braun)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--rot);outline-offset:3px}
+.muster{background:#1f1f1f;color:#fff;font-size:.95rem;text-align:center;padding:.55rem 1rem}
+.muster a{color:#ffd77a}
+.w{max-width:70rem;margin:0 auto;padding:0 1.4rem}
+header{position:sticky;top:0;z-index:2;background:var(--creme);border-bottom:1px solid #ead9b8}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:.9rem;padding-bottom:.9rem;gap:1rem}
+.logo{font-family:Georgia,serif;font-size:1.4rem;color:var(--braun);text-decoration:none;display:flex;gap:.5rem;align-items:center}
+.korb{background:var(--braun);color:#fff;border:0;border-radius:2rem;padding:.6rem 1.1rem;font:inherit;font-weight:600;cursor:pointer}
+.korb span{background:var(--gelb);color:var(--braun);border-radius:1rem;padding:0 .5rem;margin-left:.4rem}
+.hero .w{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem;align-items:center;padding-top:3rem;padding-bottom:3rem}
+.hero p{font-size:1.2rem;color:var(--leise);max-width:30em}
+.marken{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
+.marken span{background:#fff;border:1px solid #ead9b8;border-radius:2rem;padding:.3rem .8rem;font-size:.95rem}
+.sonne{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--gelb) 0 34%,#f6cf6b 35% 52%,#fae5b0 53% 70%,transparent 71%)}
+section{padding:3rem 0}
+.raster{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1.8rem}
+.produkt{background:#fff;border-radius:.8rem;overflow:hidden;display:flex;flex-direction:column;border:1px solid #efe2c8}
+.produkt .bild{aspect-ratio:4/3;display:grid;place-items:center}
+.produkt .info{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.produkt h3{font-size:1.2rem}
+.produkt p{margin:.3rem 0 0;color:var(--leise);font-size:1rem;flex:1}
+.zeile{display:flex;justify-content:space-between;align-items:center;margin-top:1rem}
+.preis,.add{white-space:nowrap}.zeile{gap:.6rem;flex-wrap:wrap}
+.preis{font-weight:700;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.add{background:var(--gelb);color:var(--braun);border:0;border-radius:.5rem;padding:.6rem .9rem;font:inherit;font-weight:700;cursor:pointer}
+.add:hover{background:#f5c54f}
+.info3{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.info3 h3{font-size:1.15rem;margin-bottom:.3rem}
+dialog{border:0;border-radius:1rem;max-width:26rem;width:92%;padding:1.6rem}
+dialog::backdrop{background:#0006}
+dialog ul{list-style:none;padding:0;margin:1rem 0}
+dialog li{display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid #eee}
+.summe{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem}
+.hinweis{font-size:.95rem;color:var(--rot);min-height:1.5em}
+footer{background:var(--braun);color:#e8d9c2;padding:2rem 0;font-size:.95rem}
+@media(max-width:800px){.hero .w,.raster,.info3{grid-template-columns:1fr}.sonne{max-width:14rem}}
+</style></head><body>
+<dialog id="vorschau-hinweis" aria-labelledby="vh-titel" style="max-width:28rem;border:0;border-radius:12px;padding:1.6rem;font:17px/1.5 'Segoe UI',system-ui,sans-serif;color:#123f4d;box-shadow:0 10px 40px rgba(0,0,0,.35)">
+<h2 id="vh-titel" style="margin:0 0 .6rem;font-size:1.3rem">Noch nicht live geschaltet</h2>
+<p style="margin:0 0 1.2rem">Dies ist eine Vorschau von Georg Solutions. Einzelne Angaben wie die Adresse fehlen noch, und Aufträge nehme ich noch keine an.</p>
+<form method="dialog"><button autofocus style="font:inherit;font-weight:600;background:#123f4d;color:#fff;border:0;border-radius:8px;padding:.6rem 1.4rem;cursor:pointer">Verstanden</button></form>
+</dialog>
+<script>(function(){var d=document.getElementById("vorschau-hinweis");try{if(sessionStorage.getItem("vh"))return;sessionStorage.setItem("vh","1")}catch(e){}d.showModal()})();</script>
+
+<div class="muster">Muster von <a href="../../webseiten.html">Georg Solutions</a>: erfundener Betrieb, keine echten Produkte, keine Bestellung möglich. Beispiel für das Paket <a href="../../webseiten.html#shop">«Kleiner Shop»</a>. Mit KI erstellt.</div>
+<header><div class="w"><a class="logo" href="#"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="7" fill="#f0b429"/><g stroke="#f0b429" stroke-width="2"><path d="M13 1v4M13 21v4M1 13h4M21 13h4M4.5 4.5l2.8 2.8M18.7 18.7l2.8 2.8M4.5 21.5l2.8-2.8M18.7 7.3l2.8-2.8"/></g></svg>Hofladen Sonnenhalde</a>
+<button class="korb" type="button" onclick="zeigeKorb()">Warenkorb<span id="anzahl">0</span></button></div></header>
+<main>
+<div class="hero"><div class="w">
+<div><h1>Frisch vom Hof in Langendorf</h1>
+<p>Eier, Honig, Saft und Käse aus eigener Produktion. Online bestellen, am Freitag abholen oder bequem liefern lassen.</p>
+<div class="marken"><span>Bezahlen mit TWINT oder Karte</span><span>Abholung gratis</span><span>Lieferung ab CHF 40 gratis</span></div></div>
+<div class="sonne" role="img" aria-label="Zeichnung einer Sonne"></div>
+</div></div>
+
+<section style="background:#fff"><div class="w">
+<h2>Diese Woche im Hofladen</h2>
+<div class="raster" id="raster"></div>
+</div></section>
+
+<section><div class="w info3">
+<div><h3>So bestellen Sie</h3><p>Produkte in den Warenkorb legen, Abholung oder Lieferung wählen, mit TWINT oder Karte bezahlen.</p></div>
+<div><h3>Abholung</h3><p>Freitag 14–18 Uhr am Hof, Musterhof 3, 4513 Langendorf.</p></div>
+<div><h3>Lieferung</h3><p>In Langendorf, Solothurn und Bellach am Samstagmorgen. Unter CHF 40 kostet sie CHF 6.</p></div>
+</div></section>
+</main>
+<dialog id="korb" aria-labelledby="kt"><h2 id="kt" style="font-size:1.6rem">Ihr Warenkorb</h2><ul id="liste"></ul>
+<div class="summe"><span>Total inkl. MWST</span><span id="summe">CHF 0.00</span></div>
+<p class="hinweis" id="hinweis" role="status"></p>
+<div class="zeile"><button class="add" type="button" onclick="document.getElementById('hinweis').textContent='Muster: Hier käme die Bezahlung mit TWINT oder Karte. Es wird nichts bestellt.'">Zur Kasse</button><button class="korb" type="button" onclick="document.getElementById('korb').close()">Schliessen</button></div></dialog>
+<footer><div class="w">Hofladen Sonnenhalde (erfunden), Musterhof 3, 4513 Langendorf · <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a> · AGB · Preise in CHF inkl. MWST</div></footer>
+<script>
+const ic={ei:'<ellipse cx="38" cy="55" rx="14" ry="18" fill="#fff" stroke="#c9a46b" stroke-width="3"/><ellipse cx="64" cy="57" rx="14" ry="18" fill="#f8ecd6" stroke="#c9a46b" stroke-width="3"/>',
+honig:'<rect x="32" y="30" width="36" height="44" rx="8" fill="#f0b429"/><rect x="30" y="24" width="40" height="10" rx="3" fill="#4a2f17"/><path d="M40 50h20" stroke="#fff" stroke-width="3"/>',
+saft:'<path d="M42 20h16v12l6 10v38H36V42l6-10z" fill="#e9a23b" stroke="#4a2f17" stroke-width="3"/><circle cx="50" cy="60" r="8" fill="#b5432c"/>',
+konfi:'<rect x="32" y="36" width="36" height="38" rx="6" fill="#b5432c"/><rect x="30" y="28" width="40" height="10" rx="2" fill="#fff" stroke="#b5432c" stroke-width="2"/>',
+kartoffel:'<ellipse cx="40" cy="58" rx="16" ry="12" fill="#c99a5b"/><ellipse cx="62" cy="52" rx="14" ry="11" fill="#d8ad6c"/><circle cx="36" cy="55" r="1.8" fill="#7a5a30"/><circle cx="64" cy="50" r="1.8" fill="#7a5a30"/>',
+kaese:'<path d="M28 66l44-26v26z" fill="#f6cf6b" stroke="#c9a46b" stroke-width="3"/><circle cx="56" cy="58" r="4" fill="#e7b74d"/><circle cx="44" cy="62" r="3" fill="#e7b74d"/>'};
+const p=[['ei','Freilandeier','6 Stück, von unseren Hühnern',4.8,'#fdf1dc'],['honig','Blütenhonig','500 g, aus Langendorf',14,'#fff4d6'],['saft','Apfelsaft','1 Liter, naturtrüb',4.5,'#fbe9d4'],['konfi','Zwetschgenkonfitüre','300 g, selbst eingekocht',7.5,'#f9e1da'],['kartoffel','Kartoffeln','2 kg, festkochend',5.9,'#f3e8d6'],['kaese','Bergkäse','ca. 300 g, 8 Monate gereift',12.9,'#fdf3d3']];
+const korb={};const chf=x=>'CHF '+x.toFixed(2);
+document.getElementById('raster').innerHTML=p.map((x,i)=>`<article class="produkt"><div class="bild" style="background:${x[4]}"><svg viewBox="0 0 100 100" width="55%" aria-hidden="true">${ic[x[0]]}</svg></div><div class="info"><h3>${x[1]}</h3><p>${x[2]}</p><div class="zeile"><span class="preis">${chf(x[3])}</span><button class="add" type="button" onclick="dazu(${i})" aria-label="${x[1]} in den Warenkorb">In den Korb</button></div></div></article>`).join('');
+function dazu(i){korb[i]=(korb[i]||0)+1;document.getElementById('anzahl').textContent=Object.values(korb).reduce((a,b)=>a+b,0)}
+function zeigeKorb(){const e=Object.entries(korb);document.getElementById('liste').innerHTML=e.length?e.map(([i,n])=>`<li><span>${n} × ${p[i][1]}</span><span>${chf(n*p[i][3])}</span></li>`).join(''):'<li>Noch leer</li>';document.getElementById('summe').textContent=chf(e.reduce((s,[i,n])=>s+n*p[i][3],0));document.getElementById('hinweis').textContent='';document.getElementById('korb').showModal()}
+</script>
+</body></html>

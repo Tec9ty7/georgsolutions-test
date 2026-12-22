@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>So läuft das Website-Abo – Beispiel von Georg Solutions</title>
+<style>
+:root{--petrol:#123f4d;--creme:#f5f3ee;--gold:#f6c445;--text:#1d2a2e;--leise:#566166}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.125rem/1.65 "Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--creme)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--petrol);margin:0;line-height:1.15}
+h3{font-size:1.3rem;margin-top:1.6rem}
+a{color:var(--petrol)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.muster{background:#1f1f1f;color:#fff;font-size:.95rem;text-align:center;padding:.55rem 1rem}
+.muster a{color:#ffd77a}
+.w{max-width:64rem;margin:0 auto;padding:0 1.4rem}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:1.4rem;padding-bottom:1.4rem;gap:1rem;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:1.5rem;color:var(--petrol);text-decoration:none}
+.logo small{display:block;font:400 .8rem/1 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--leise);margin-top:.3rem}
+.hero .w{padding-top:2rem;padding-bottom:3rem}
+.hero h1{font-size:clamp(2.4rem,5.5vw,4rem)}
+.hero p{font-size:1.25rem;max-width:34em;color:var(--leise)}
+section{padding:3.2rem 0}
+.hell{background:#fff}
+table{border-collapse:collapse;width:100%;margin-top:1.2rem}
+th,td{padding:.7rem .5rem .7rem 0;border-bottom:1px solid #ddd8cc;text-align:left;vertical-align:top}
+th{font-weight:600}
+td.chf{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:360px){th,td{padding-right:.3rem;hyphens:auto;overflow-wrap:anywhere}}
+.ablauf{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;gap:.8rem}
+.ablauf li{background:#fff;border-left:5px solid var(--petrol);padding:1rem 1.2rem;border-radius:0 .6rem .6rem 0}
+.ablauf li.frei{border-color:#9db4ba}
+.ablauf li.ziel{border-color:var(--gold)}
+.ablauf b{display:block;color:var(--petrol)}
+.raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.2rem,1fr));gap:.4rem;margin-top:1.2rem;padding:0;list-style:none}
+.raster li{background:var(--petrol);color:#fff;border-radius:.4rem;padding:.5rem .3rem;text-align:center;font-size:.95rem;line-height:1.25}
+.raster li small{display:block;opacity:.8;font-size:.8rem}
+.raster li.letzte{background:var(--gold);color:var(--text)}
+.liste{columns:2 18rem;padding-left:1.2rem}
+.liste li{break-inside:avoid;margin-bottom:.5rem}
+.bericht{background:#fff;border:1px solid #ddd8cc;border-radius:.8rem;padding:1.6rem;margin-top:1.4rem;max-width:40rem;box-shadow:0 2px 0 #e6e1d5}
+.bericht .stempel{display:inline-block;background:var(--gold);color:var(--text);font-size:.85rem;font-weight:700;padding:.15rem .6rem;border-radius:1rem;margin-bottom:.6rem}
+.bericht dl{display:grid;grid-template-columns:9rem 1fr;gap:.5rem 1rem;margin:1rem 0 0}
+.bericht dt{font-weight:600;color:var(--petrol)}
+.bericht dd{margin:0}
+.hinweis{background:var(--creme);border-left:4px solid var(--gold);padding:1rem 1.2rem;margin-top:1.4rem}
+.knopf{display:inline-block;margin-top:1.4rem;background:var(--petrol);color:#fff;padding:.9rem 1.5rem;border-radius:2rem;text-decoration:none;font-weight:600}
+.knopf:hover{background:#0c2d37}
+footer{padding:2rem 0;font-size:.95rem;color:var(--leise)}
+@media(max-width:640px){.bericht dl{grid-template-columns:1fr}.bericht dd{margin-bottom:.4rem}}
+</style></head><body>
+<dialog id="vorschau-hinweis" aria-labelledby="vh-titel" style="max-width:28rem;border:0;border-radius:12px;padding:1.6rem;font:17px/1.5 'Segoe UI',system-ui,sans-serif;color:#123f4d;box-shadow:0 10px 40px rgba(0,0,0,.35)">
+<h2 id="vh-titel" style="margin:0 0 .6rem;font-size:1.3rem">Noch nicht live geschaltet</h2>
+<p style="margin:0 0 1.2rem">Dies ist eine Vorschau von Georg Solutions. Einzelne Angaben wie die Adresse fehlen noch, und Aufträge nehme ich noch keine an.</p>
+<form method="dialog"><button autofocus style="font:inherit;font-weight:600;background:#123f4d;color:#fff;border:0;border-radius:8px;padding:.6rem 1.4rem;cursor:pointer">Verstanden</button></form>
+</dialog>
+<script>(function(){var d=document.getElementById("vorschau-hinweis");try{if(sessionStorage.getItem("vh"))return;sessionStorage.setItem("vh","1")}catch(e){}d.showModal()})();</script>
+
+<div class="muster">Muster von <a href="../../webseiten.html">Georg Solutions</a>: erfundener Kunde, Beispiel für das <a href="../../webseiten.html#abo">Website-Abo</a>. Verbindlich sind Offerte und Vertrag. Mit KI erstellt.</div>
+<header><div class="w"><a class="logo" href="#">Website-Abo<small>Beispiel von Georg Solutions</small></a><a href="../../webseiten.html#abo">Zurück zum Abo</a></div></header>
+<main>
+<div class="hero"><div class="w">
+<h1>So läuft das Website-Abo</h1>
+<p>Am Beispiel eines erfundenen Betriebs: Gartenbau Grünspecht bestellt eine Webseite im Abo Standard. Hier sehen Sie, wann er was bezahlt, was jeden Monat gemacht wird und wann die Seite ihm gehört.</p>
+</div></div>
+
+<section class="hell"><div class="w">
+<h2>Die zwei Abos</h2>
+<table>
+<thead><tr><th scope="col">Abo</th><th scope="col">Was dabei ist</th><th scope="col" class="chf">pro Monat</th></tr></thead>
+<tbody>
+<tr><th scope="row">Abo Standard</th><td>Bis 5 Seiten wie «Kleine Webseite», Pflege und 30 Minuten Änderungen pro Monat (bis 3 Monate sammelbar)</td><td class="chf">CHF 65.–</td></tr>
+<tr><th scope="row">Abo Plus</th><td>Bis 5 Seiten mit WordPress wie «Mit Verwaltung», Pflege und 30 Minuten Änderungen pro Monat (bis 3 Monate sammelbar)</td><td class="chf">CHF 99.–</td></tr>
+</tbody></table>
+</div></section>
+
+<section><div class="w">
+<h2>Musterratenplan: Abo Standard</h2>
+<p>Gartenbau Grünspecht bestellt während der Einführungszeit. Kaufpreis der Seite: CHF 850, in 14 Monatsraten: 13 Raten zu CHF 65 und eine letzte Rate von CHF 5.</p>
+<ol class="ablauf">
+<li class="frei"><b>Gespräch, Offerte, Bau, Korrekturen</b>Sie zahlen nichts.</li>
+<li class="frei"><b>Abnahme</b>Die Seite gefällt, sie geht online. Sie zahlen noch nichts.</li>
+<li><b>Monat nach der Abnahme</b>Die erste Monatsrate von CHF 65 ist fällig. Danach zahlen Sie vierteljährlich im Voraus.</li>
+<li class="ziel"><b>Nach der 14. Monatsrate</b>Die Seite ist bezahlt und gehört Gartenbau Grünspecht, mit allen Dateien.</li>
+</ol>
+<ul class="raster" aria-label="13 Monatsraten zu CHF 65 und eine letzte Rate von CHF 5">
+<li>Rate 1<small>CHF 65</small></li><li>Rate 2<small>CHF 65</small></li><li>Rate 3<small>CHF 65</small></li><li>Rate 4<small>CHF 65</small></li><li>Rate 5<small>CHF 65</small></li><li>Rate 6<small>CHF 65</small></li><li>Rate 7<small>CHF 65</small></li>
+<li>Rate 8<small>CHF 65</small></li><li>Rate 9<small>CHF 65</small></li><li>Rate 10<small>CHF 65</small></li><li>Rate 11<small>CHF 65</small></li><li>Rate 12<small>CHF 65</small></li><li>Rate 13<small>CHF 65</small></li><li class="letzte">Rate 14<small>CHF 5, bezahlt</small></li>
+</ul>
+<h3>Und die anderen Fälle?</h3>
+<table>
+<thead><tr><th scope="col">Abo</th><th scope="col">Bestellung in der Einführungszeit</th><th scope="col">Bestellung danach</th></tr></thead>
+<tbody>
+<tr><th scope="row">Standard</th><td>Kaufpreis CHF 850, bezahlt nach 14 Monatsraten</td><td>Kaufpreis CHF 990, bezahlt nach 16 Monatsraten</td></tr>
+<tr><th scope="row">Plus</th><td>Kaufpreis CHF 1'150, bezahlt nach 12 Monatsraten</td><td>Kaufpreis CHF 1'390, bezahlt nach 15 Monatsraten</td></tr>
+</tbody></table>
+<p class="hinweis">Adresse (z. B. ihr-name.ch) und Hosting laufen von Anfang an auf Ihren Namen. Diese Kosten zahlen Sie direkt beim Anbieter, sie sind nicht in der Monatsrate.</p>
+</div></section>
+
+<section class="hell"><div class="w">
+<h2>Was die Pflege jeden Monat enthält</h2>
+<ul class="liste">
+<li>Ich prüfe, ob die Seite läuft und das Kontaktformular ankommt.</li>
+<li>Sicherung der Seite</li>
+<li>Updates einspielen (beim Abo Plus auch WordPress und seine Zusätze)</li>
+<li>Ihre Änderungen: 30 Minuten pro Monat, bis 3 Monate sammelbar</li>
+<li>Danach schicke ich Ihnen einen kurzen Bericht per Mail.</li>
+<li>Erinnerung, bevor Ihre Adresse verlängert werden muss</li>
+<li>Ein Ansprechpartner, Sie rufen an oder schreiben</li>
+</ul>
+</div></section>
+
+<section><div class="w">
+<h2>Muster: kurzer Monatsbericht</h2>
+<p>So kann der Bericht aussehen, den Sie nach der Pflege per Mail erhalten. Alle Angaben sind erfunden.</p>
+<div class="bericht">
+<span class="stempel">Beispiel</span>
+<h3 style="margin-top:0">Monatsbericht März, Gartenbau Grünspecht</h3>
+<dl>
+<dt>Kontrolle</dt><dd>Seite läuft, Kontaktformular getestet: Die Testanfrage ist angekommen.</dd>
+<dt>Sicherung</dt><dd>Erstellt und geprüft. Die Sicherung lässt sich zurückspielen.</dd>
+<dt>Updates</dt><dd>Eingespielt, die Seite danach durchgeklickt.</dd>
+<dt>Änderungen</dt><dd>Öffnungszeiten über Ostern ergänzt, ein neues Foto auf «Leistungen» (15 Minuten). Übrig: 15 Minuten, sie verfallen erst nach 3 Monaten.</dd>
+<dt>Hinweis</dt><dd>Ihre Adresse muss in 2 Monaten verlängert werden. Ich erinnere Sie nochmals.</dd>
+</dl>
+</div>
+</div></section>
+
+<section class="hell"><div class="w">
+<h2>Kündigung und Eigentum</h2>
+<ul>
+<li>Die Pflege können Sie jederzeit auf Ende Monat kündigen. Im Voraus bezahlte ganze Monate erhalten Sie zurück.</li>
+<li>Kündigen Sie vor der letzten Rate, ist der Rest des Kaufpreises fällig.</li>
+<li>Nach der letzten Rate gehört die Seite mit allen Dateien Ihnen. Bis dahin dürfen Sie sie ab der Abnahme voll nutzen.</li>
+<li>Nach der letzten Rate zahlen Sie nur noch die Pflege, wenn Sie sie behalten möchten: CHF 29 pro Monat (Standard) bzw. CHF 49 (Plus), jederzeit auf Ende Monat kündbar.</li>
+<li>Texte, Bilder und Logo gehören immer Ihnen, ebenso Adresse und Hosting.</li>
+</ul>
+<a class="knopf" href="../../webseiten.html#abo">Zurück zum Abo</a>
+</div></section>
+</main>
+<footer><div class="w">Beispielseite von Georg Solutions, erfundener Kunde · <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a> · Diese Seite verwendet keine Cookies. Mit KI-Unterstützung erstellt.</div></footer>
+</body></html>

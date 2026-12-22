@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Atelier Lindenblatt – Muster einer Visitenkarten-Webseite</title>
+<style>
+:root{--gruen:#2f4a3a;--creme:#f7f1e6;--rose:#b8614b;--text:#2a2a26;--leise:#5d5a52}
+*{box-sizing:border-box}
+body{margin:0;font:400 1.125rem/1.65 "Segoe UI",system-ui,sans-serif;color:var(--text);background:var(--creme)}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--gruen);margin:0;line-height:1.1}
+a{color:var(--gruen)}
+a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.muster{background:#1f1f1f;color:#fff;font-size:.95rem;text-align:center;padding:.55rem 1rem}
+.muster a{color:#ffd77a}
+.w{max-width:64rem;margin:0 auto;padding:0 1.4rem}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:1.4rem;padding-bottom:1.4rem;gap:1rem;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:1.5rem;color:var(--gruen);text-decoration:none}
+.logo small{display:block;font:400 .8rem/1 "Segoe UI",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--leise);margin-top:.3rem}
+.tel{font-weight:600;text-decoration:none;border-bottom:2px solid var(--rose)}
+.hero .w{display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;padding-top:2.5rem;padding-bottom:4rem}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem)}
+.hero h1 em{color:var(--rose)}
+.hero p{font-size:1.25rem;max-width:30em;color:var(--leise)}
+.knopf{display:inline-block;margin-top:1.4rem;background:var(--gruen);color:#fff;padding:.9rem 1.5rem;border-radius:2rem;text-decoration:none;font-weight:600}
+.knopf:hover{background:#243a2d}
+.bild{aspect-ratio:1;background:var(--gruen);border-radius:50% 50% 1rem 1rem;display:grid;place-items:center;overflow:hidden}
+section{padding:3.5rem 0}
+.hell{background:#fff}
+.preise{display:grid;grid-template-columns:1fr 1fr;gap:0 3rem;margin-top:1.6rem}
+.preise div{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px dotted #c9bfae}
+.preise b{font-variant-numeric:tabular-nums;color:var(--gruen)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+table{border-collapse:collapse;width:100%;margin-top:1rem}
+td{padding:.5rem 0;border-bottom:1px solid #e4dccd}
+td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.hinweis{background:var(--creme);border-left:4px solid var(--rose);padding:1rem 1.2rem;margin-top:1.4rem}
+.platzhalter{border:2px dashed #c9bfae;border-radius:1rem;padding:1.6rem;margin-top:1.2rem;color:var(--leise);text-align:center}
+footer{padding:2rem 0;font-size:.95rem;color:var(--leise)}
+@media(max-width:760px){.hero .w,.zwei,.preise{grid-template-columns:1fr}.bild{max-width:18rem}}
+</style></head><body>
+<dialog id="vorschau-hinweis" aria-labelledby="vh-titel" style="max-width:28rem;border:0;border-radius:12px;padding:1.6rem;font:17px/1.5 'Segoe UI',system-ui,sans-serif;color:#123f4d;box-shadow:0 10px 40px rgba(0,0,0,.35)">
+<h2 id="vh-titel" style="margin:0 0 .6rem;font-size:1.3rem">Noch nicht live geschaltet</h2>
+<p style="margin:0 0 1.2rem">Dies ist eine Vorschau von Georg Solutions. Einzelne Angaben wie die Adresse fehlen noch, und Aufträge nehme ich noch keine an.</p>
+<form method="dialog"><button autofocus style="font:inherit;font-weight:600;background:#123f4d;color:#fff;border:0;border-radius:8px;padding:.6rem 1.4rem;cursor:pointer">Verstanden</button></form>
+</dialog>
+<script>(function(){var d=document.getElementById("vorschau-hinweis");try{if(sessionStorage.getItem("vh"))return;sessionStorage.setItem("vh","1")}catch(e){}d.showModal()})();</script>
+
+<div class="muster">Muster von <a href="../../webseiten.html">Georg Solutions</a>: erfundener Betrieb, keine echten Angebote. Beispiel für das Paket <a href="../../webseiten.html#visitenkarte">«Visitenkarte»</a>. Mit KI erstellt.</div>
+<header><div class="w"><a class="logo" href="#">Atelier Lindenblatt<small>Schneiderei &amp; Änderungen</small></a><a class="tel" href="tel:0320000000">Anrufen: 032 000 00 00</a></div></header>
+<main>
+<div class="hero"><div class="w">
+<div><h1>Passt nicht? <em>Wird passend.</em></h1>
+<p>Hosen kürzen, Reissverschluss ersetzen, das Lieblingskleid retten. Mitten in der Altstadt, meist innert einer Woche fertig.</p>
+<a class="knopf" href="#kontakt">Öffnungszeiten und Anfahrt</a></div>
+<div class="bild" role="img" aria-label="Zeichnung: Nadel mit rotem Faden">
+<svg viewBox="0 0 200 200" width="75%" aria-hidden="true"><path d="M40 160 C70 60 130 140 160 40" fill="none" stroke="#b8614b" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 12"/><path d="M150 30 L60 170" stroke="#f7f1e6" stroke-width="7" stroke-linecap="round"/><ellipse cx="146" cy="38" rx="5" ry="11" transform="rotate(32 146 38)" fill="none" stroke="#2f4a3a" stroke-width="3"/><path d="M146 38 C175 70 120 90 150 120" fill="none" stroke="#b8614b" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+</div></div>
+
+<section class="hell"><div class="w">
+<h2>Was es kostet</h2>
+<div class="preise">
+<div><span>Hose kürzen</span><b>CHF 22.–</b></div>
+<div><span>Jeans kürzen mit Originalsaum</span><b>CHF 28.–</b></div>
+<div><span>Reissverschluss Hose</span><b>CHF 25.–</b></div>
+<div><span>Reissverschluss Jacke</span><b>ab CHF 45.–</b></div>
+<div><span>Kleid enger nähen</span><b>ab CHF 35.–</b></div>
+<div><span>Knopf annähen</span><b>CHF 3.–</b></div>
+</div>
+<p class="hinweis">Ich schaue jedes Stück zuerst mit Ihnen an und nenne den Preis, bevor ich anfange.</p>
+</div></section>
+
+<section id="kontakt"><div class="w zwei">
+<div><h2>Öffnungszeiten</h2>
+<table><tr><td>Dienstag bis Freitag</td><td>9–12 und 14–18 Uhr</td></tr><tr><td>Samstag</td><td>9–13 Uhr</td></tr><tr><td>Sonntag und Montag</td><td>geschlossen</td></tr></table></div>
+<div><h2>So finden Sie mich</h2>
+<p>Musterstrasse 1, 4500 Solothurn<br>5 Minuten vom Bahnhof, Bus bis «Musterplatz».</p>
+<p><a href="https://www.openstreetmap.org/search?query=Musterwil">Auf der Karte zeigen</a></p>
+<p>Telefon <a href="tel:0320000000">032 000 00 00</a><br>E-Mail <a href="#">info@lindenblatt.example</a></p></div>
+</div></section>
+
+<section class="hell"><div class="w">
+<h2>Das sagen Kundinnen und Kunden</h2>
+<p class="platzhalter">Hier erscheinen Ihre Google-Bewertungen.<br>Im Beispiel bleibt der Platz leer, weil der Betrieb erfunden ist.</p>
+</div></section>
+</main>
+<footer><div class="w">Atelier Lindenblatt (erfunden) · <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a> · Diese Seite verwendet keine Cookies.</div></footer>
+</body></html>

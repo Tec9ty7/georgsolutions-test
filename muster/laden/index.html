@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Velo Lindenrain – Muster eines Online-Shops mit Werkstatt</title>
+<meta name="description" content="Muster von Georg Solutions: Online-Shop einer erfundenen Velowerkstatt mit Filter, Suche, Gutscheincode, Versand oder Abholung und zweiter Sprache.">
+<style>
+:root{--rot:#c8102e;--rot-d:#9e0c24;--alu:#eceef0;--tinte:#1b1e22;--leise:#4c535b;--holz:#8b6b4a;--loch:#5f4630;--weiss:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--alu);color:var(--tinte);font:400 1.06rem/1.55 Bahnschrift,"DIN Alternate","Segoe UI",system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,7vw,3.6rem);letter-spacing:-.01em}
+h3{font-size:1.12rem}
+p{margin:.5rem 0 0}
+a{color:var(--rot-d)}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:3px}
+button,input{font:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.muster{background:var(--tinte);color:#fff;font-size:.92rem;text-align:center;padding:.5rem 1rem}
+.muster a{color:#ffd0d6}
+.w{max-width:72rem;margin:0 auto;padding:0 1rem}
+/* Kopf */
+header{background:#fff;border-bottom:3px solid var(--rot);position:sticky;top:0;z-index:5}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding-top:.6rem;padding-bottom:.6rem}
+.logo{display:flex;align-items:center;gap:.5rem;color:var(--tinte);text-decoration:none;font-weight:700;font-size:1.15rem;margin-right:auto}
+.logo svg{flex:none}
+.sprache{display:flex;border:2px solid var(--tinte);border-radius:.3rem;overflow:hidden}
+.sprache button{background:#fff;border:0;padding:.3rem .55rem;cursor:pointer;color:var(--tinte);font-weight:700}
+.sprache button[aria-pressed="true"]{background:var(--tinte);color:#fff}
+.korbknopf{background:var(--rot);color:#fff;border:0;border-radius:.3rem;padding:.45rem .8rem;font-weight:700;cursor:pointer;display:flex;gap:.4rem;align-items:center}
+.korbknopf:hover{background:var(--rot-d)}
+.korbknopf b{background:#fff;color:var(--rot-d);border-radius:1rem;padding:0 .45rem;min-width:1.6rem;text-align:center}
+@media(max-width:419px){.korbknopf span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.korbknopf{padding:.45rem .55rem}.logo{font-size:1.02rem;gap:.35rem}.logo svg{width:28px;height:28px}.sprache button{padding:.3rem .45rem}header .w{gap:.5rem .6rem}}
+nav{order:5;width:100%;display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;font-size:.98rem}
+nav a{color:var(--tinte);text-decoration:none;padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--rot)}
+/* Wegweiser */
+.schild{display:inline-block;background:var(--rot);color:#fff;padding:.45rem 2.2rem .45rem .9rem;clip-path:polygon(0 0,calc(100% - 1.1rem) 0,100% 50%,calc(100% - 1.1rem) 100%,0 100%);font-size:clamp(1.35rem,4.5vw,1.9rem);max-width:100%}
+.schild.links{padding:.45rem .9rem .45rem 2.2rem;clip-path:polygon(1.1rem 0,100% 0,100% 100%,1.1rem 100%,0 50%)}
+.hero{padding:2rem 0 2.5rem}
+.hero .w{display:grid;gap:2rem}
+.hero p.lead{font-size:1.15rem;color:var(--leise);max-width:34em}
+.pfosten{position:relative;padding:0 0 0 1.2rem;display:grid;gap:.55rem;justify-items:start}
+.pfosten::before{content:"";position:absolute;left:0;top:-.6rem;bottom:-1.5rem;width:.55rem;background:linear-gradient(90deg,#9aa1a8,#d9dde1 45%,#8d949b);border-radius:.2rem}
+.pfosten a{display:block;background:var(--rot);color:#fff;text-decoration:none;font-weight:700;padding:.55rem 2.4rem .55rem 1rem;clip-path:polygon(0 0,calc(100% - 1.2rem) 0,100% 50%,calc(100% - 1.2rem) 100%,0 100%);min-width:13rem;line-height:1.2}
+.pfosten a small{display:block;font-weight:400;font-size:.88rem;opacity:.95}
+.pfosten a:nth-child(2){margin-left:.6rem}
+.pfosten a.links{clip-path:polygon(1.2rem 0,100% 0,100% 100%,1.2rem 100%,0 50%);padding:.55rem 1rem .55rem 2.2rem}
+.pfosten a:hover{background:var(--rot-d)}
+.marken{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;padding:0;list-style:none}
+.marken li{background:#fff;border:1px solid #c9ced3;border-radius:.3rem;padding:.2rem .6rem;font-size:.92rem}
+/* Laden auf Lochwand */
+.laden{background-color:var(--holz);background-image:radial-gradient(circle,var(--loch) 0 2.4px,transparent 3px);background-size:24px 24px;padding:2.5rem 0 3rem;color:#fff}
+.werkzeugleiste{background:#fff;color:var(--tinte);border-radius:.4rem;padding:1rem;margin-top:1.2rem;display:grid;gap:.8rem}
+.werkzeugleiste label{font-weight:700;display:block}
+.suche{width:100%;padding:.6rem .7rem;border:2px solid var(--tinte);border-radius:.3rem;background:#fff;color:var(--tinte)}
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;border:0}
+.filter button{background:#fff;color:var(--tinte);border:2px solid var(--tinte);border-radius:2rem;padding:.25rem .75rem;cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--tinte);color:#fff}
+.treffer{font-size:.95rem;color:var(--leise);margin:0}
+.raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.8rem .8rem;margin-top:2rem;padding:0;list-style:none}
+.raster>li{min-width:0}
+.tag{background:#fff;color:var(--tinte);border-radius:.4rem .4rem .6rem .6rem;padding:1.6rem .7rem .8rem;position:relative;height:100%;display:flex;flex-direction:column;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.raster>li:nth-child(3n+1) .tag{transform:rotate(-.6deg)}
+.raster>li:nth-child(4n+2) .tag{transform:rotate(.5deg)}
+.tag::before{content:"";position:absolute;top:.5rem;left:50%;width:.8rem;height:.8rem;margin-left:-.4rem;border-radius:50%;background:var(--loch);box-shadow:inset 0 1px 2px #000}
+.tag::after{content:"";position:absolute;top:-1.2rem;left:50%;width:2px;height:1.9rem;background:#c7ccd1;margin-left:-1px}
+.bild{height:5.6rem;display:grid;place-items:center;border-radius:.3rem;background:#f1f2f4;margin-bottom:.8rem}
+.bild svg{width:5rem;height:5rem}
+.kat{font-size:.85rem;color:var(--leise);margin:0}
+.tag p.text{color:var(--leise);font-size:.95rem;flex:1}
+.zeile{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-top:.8rem}
+.preis{font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dazu{background:var(--rot);color:#fff;border:0;border-radius:.3rem;padding:.5rem .8rem;cursor:pointer;font-weight:700}
+.dazu:hover{background:var(--rot-d)}
+.leer{background:#fff;color:var(--tinte);border-radius:.4rem;padding:1rem;margin-top:1.5rem}
+/* Abschnitte */
+section{padding:3rem 0;scroll-margin-top:6rem}
+.weiss{background:#fff}
+.spalten{display:grid;gap:1.5rem;margin-top:1.5rem}
+.spalten>*{min-width:0}
+.preisliste{width:100%;border-collapse:collapse;margin-top:1.2rem}
+.preisliste th,.preisliste td{text-align:left;padding:.6rem .3rem;border-bottom:1px solid #c9ced3;vertical-align:top}
+.preisliste td:last-child,.preisliste th:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.preisliste small{display:block;color:var(--leise);font-size:.92rem}
+.kasten{background:var(--alu);border-left:6px solid var(--rot);padding:1rem}
+dl.zeiten{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;margin:.6rem 0 0}
+dl.zeiten dt{font-weight:700}
+dl.zeiten dd{margin:0}
+footer{background:var(--tinte);color:#dfe3e7;padding:2rem 0;font-size:.95rem}
+footer a{color:#ffd0d6}
+/* Warenkorb */
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(100%,27rem);max-width:100%;background:#fff;color:var(--tinte)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.korbinnen{padding:1.2rem 1rem;display:flex;flex-direction:column;gap:1rem;min-height:100%}
+.korbkopf{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.zu{background:#fff;border:2px solid var(--tinte);border-radius:.3rem;padding:.3rem .7rem;cursor:pointer;color:var(--tinte)}
+.posten{list-style:none;margin:0;padding:0}
+.posten li{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;padding:.7rem 0;border-bottom:1px solid #d5d9dd}
+.posten .name{font-weight:700;min-width:0;overflow-wrap:anywhere}
+.menge{display:flex;align-items:center;gap:.3rem}
+.menge button{width:2.2rem;height:2.2rem;border:2px solid var(--tinte);background:#fff;border-radius:.3rem;cursor:pointer;font-weight:700;color:var(--tinte)}
+.menge output{min-width:1.6rem;text-align:center;font-variant-numeric:tabular-nums}
+.weg{background:none;border:0;color:var(--rot-d);text-decoration:underline;cursor:pointer;padding:.2rem 0;justify-self:start}
+.betrag{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+fieldset{border:1px solid #c9ced3;border-radius:.3rem;margin:0;padding:.6rem .8rem}
+legend{font-weight:700;padding:0 .3rem}
+.wahl label{display:flex;gap:.5rem;align-items:flex-start;padding:.25rem 0;cursor:pointer}
+.wahl input{margin-top:.3rem;accent-color:var(--rot)}
+.code{display:flex;gap:.5rem;flex-wrap:wrap}
+.code input{flex:1 1 8rem;min-width:0;padding:.5rem .6rem;border:2px solid var(--tinte);border-radius:.3rem;text-transform:uppercase}
+.code button{background:var(--tinte);color:#fff;border:0;border-radius:.3rem;padding:.5rem .9rem;cursor:pointer;font-weight:700}
+.meldung{margin:.4rem 0 0;font-size:.95rem;min-height:1.4em}
+.meldung.fehler{color:var(--rot-d);font-weight:700}
+.meldung.ok{color:#1d6b35;font-weight:700}
+.tipp{font-size:.88rem;color:var(--leise);margin:.3rem 0 0}
+.summen{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;margin:0;font-variant-numeric:tabular-nums}
+.summen dd{margin:0;text-align:right;white-space:nowrap}
+.summen .total{font-weight:700;font-size:1.25rem;border-top:2px solid var(--tinte);padding-top:.4rem;margin-top:.3rem}
+.kasse{background:var(--rot);color:#fff;border:0;border-radius:.3rem;padding:.8rem 1rem;font-weight:700;cursor:pointer;width:100%}
+.kasse:hover{background:var(--rot-d)}
+.attrappe{background:#fff4d6;border:1px solid #b88a00;border-radius:.3rem;padding:.6rem .8rem;margin:0}
+@media(min-width:760px){
+ .w{padding:0 1.5rem}
+ nav{width:auto;order:1;margin-right:.5rem}
+ .sprache{order:2}.korbknopf{order:3}
+ .hero .w{grid-template-columns:1.4fr 1fr;align-items:center;padding-top:1rem}
+ .werkzeugleiste{grid-template-columns:minmax(0,20rem) 1fr;align-items:end}
+ .werkzeugleiste .treffer{grid-column:1/-1}
+ .spalten{grid-template-columns:1fr 1fr}
+ .raster{grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:2rem 1.2rem}
+ .tag{padding:1.6rem 1rem 1rem}
+ .bild{height:7.5rem}.bild svg{width:6.5rem;height:6.5rem}
+ section{scroll-margin-top:5rem}
+ .spalten.drei{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<dialog id="vorschau-hinweis" aria-labelledby="vh-titel" style="max-width:28rem;border:0;border-radius:12px;padding:1.6rem;font:17px/1.5 'Segoe UI',system-ui,sans-serif;color:#123f4d;box-shadow:0 10px 40px rgba(0,0,0,.35)">
+<h2 id="vh-titel" style="margin:0 0 .6rem;font-size:1.3rem">Noch nicht live geschaltet</h2>
+<p style="margin:0 0 1.2rem">Dies ist eine Vorschau von Georg Solutions. Einzelne Angaben wie die Adresse fehlen noch, und Aufträge nehme ich noch keine an.</p>
+<form method="dialog"><button autofocus style="font:inherit;font-weight:600;background:#123f4d;color:#fff;border:0;border-radius:8px;padding:.6rem 1.4rem;cursor:pointer">Verstanden</button></form>
+</dialog>
+<script>(function(){var d=document.getElementById("vorschau-hinweis");try{if(sessionStorage.getItem("vh"))return;sessionStorage.setItem("vh","1")}catch(e){}d.showModal()})();</script>
+
+<div class="muster">Muster von Georg Solutions – erfundener Laden, Beispiel für das Paket <a href="../../webseiten.html#shop">«Shop»</a>. Es kann nichts bestellt werden. <a href="../../webseiten.html#beispiele">Zurück zu den Beispielen</a></div>
+
+<header><div class="w">
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="none" stroke="#c8102e" stroke-width="4"/><path d="M17 3v28M3 17h28M7 7l20 20M27 7 7 27" stroke="#1b1e22" stroke-width="1.4"/><circle cx="17" cy="17" r="3.5" fill="#1b1e22"/></svg>Velo Lindenrain</a>
+<nav aria-label="Hauptnavigation" data-t-aria="navAria"><a href="#laden" data-t="navLaden">Laden</a><a href="#werkstatt" data-t="navWerkstatt">Werkstatt</a><a href="#ueber" data-t="navUeber">Über uns</a><a href="#kontakt" data-t="navKontakt">Kontakt</a></nav>
+<div class="sprache" role="group" aria-label="Sprache / Langue"><button type="button" data-lang="de" aria-pressed="true" lang="de-CH">DE</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr-CH">FR</button></div>
+<button class="korbknopf" type="button" id="korbAuf" aria-haspopup="dialog"><svg width="22" height="20" viewBox="0 0 22 20" aria-hidden="true"><path d="M1 2h3l3 11h11l2-8H6" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="17" r="1.8" fill="#fff"/><circle cx="17" cy="17" r="1.8" fill="#fff"/></svg><span data-t="korb">Warenkorb</span><b id="anzahl">0</b></button>
+<p class="vh" aria-live="polite" id="korbStatus"></p>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="w">
+<div>
+<h1 data-t="heroTitel">Laden und Werkstatt an der Musterstrasse</h1>
+<p class="lead" data-t="heroText">Schläuche, Licht, Schlösser und Taschen online bestellen und im Laden abholen oder per Post erhalten. Ihr Velo bringen Sie zum Service in die Werkstatt nebenan.</p>
+<ul class="marken"><li data-t="m1">TWINT oder Karte</li><li data-t="m2">Abholung gratis</li><li data-t="m3">Post gratis ab CHF 100</li><li data-t="m4">Geschenkgutscheine</li></ul>
+</div>
+<div class="pfosten">
+<a href="#laden"><span data-t="sLaden">Laden</span><small data-t="sLadenK">16 Artikel online</small></a>
+<a href="#werkstatt" class="links"><span data-t="sWerkstatt">Werkstatt</span><small data-t="sWerkstattK">Service ab CHF 89</small></a>
+<a href="#kontakt"><span data-t="sKontakt">Abholung &amp; Kontakt</span><small>Musterstrasse 21</small></a>
+</div>
+</div></div>
+
+<section class="laden" id="laden" aria-labelledby="ladenTitel"><div class="w">
+<h2 class="schild" id="ladenTitel" data-t="ladenTitel">Laden</h2>
+<div class="werkzeugleiste">
+<div><label for="suche" data-t="sucheLabel">Suchen</label><input class="suche" id="suche" type="search" autocomplete="off" data-tp="suchePh" placeholder="z. B. Schlauch, Licht, Pumpe"></div>
+<fieldset class="filter" id="filter"><legend class="vh" data-t="filterLegend">Kategorie</legend></fieldset>
+<p class="treffer" id="treffer" aria-live="polite"></p>
+</div>
+<ul class="raster" id="raster"></ul>
+<p class="leer" id="leer" hidden></p>
+</div></section>
+
+<section class="weiss" id="werkstatt" aria-labelledby="wsTitel"><div class="w">
+<h2 class="schild links" id="wsTitel" data-t="wsTitel">Werkstatt und Service</h2>
+<p data-t="wsText">Velos aller Marken, auch E-Bikes. Bringen Sie Ihr Velo zwischen 8 und 10 Uhr vorbei, Sie erhalten bei der Annahme einen Kostenvoranschlag.</p>
+<div class="spalten">
+<table class="preisliste"><caption class="vh" data-t="wsCaption">Preise Werkstatt</caption>
+<thead><tr><th scope="col" data-t="wsArbeit">Arbeit</th><th scope="col" data-t="wsPreis">Preis</th></tr></thead>
+<tbody>
+<tr><td><span data-t="w1">Kleiner Service</span><small data-t="w1k">Schaltung und Bremsen einstellen, Kette ölen, Pneudruck</small></td><td>CHF 89.00</td></tr>
+<tr><td><span data-t="w2">Grosser Service</span><small data-t="w2k">Velo zerlegt reinigen, Lager prüfen, Verschleissteile nach Absprache</small></td><td>CHF 189.00</td></tr>
+<tr><td><span data-t="w3">Platten flicken</span><small data-t="w3k">Schlauch inklusive, meist am selben Tag</small></td><td>CHF 25.00</td></tr>
+<tr><td><span data-t="w4">E-Bike-Check</span><small data-t="w4k">Akku und Motor auslesen, Software aktualisieren</small></td><td>CHF 69.00</td></tr>
+</tbody></table>
+<div class="kasten"><h3 data-t="wsGutTitel">Service verschenken</h3><p data-t="wsGutText">Den kleinen Service gibt es als Gutschein im Laden. Er gilt zwei Jahre und kann auf jede Werkstattarbeit angerechnet werden.</p><p><a href="#laden" data-t="wsGutLink" id="zumGutschein">Zu den Gutscheinen</a></p></div>
+</div>
+</div></section>
+
+<section id="ueber" aria-labelledby="ueTitel"><div class="w">
+<h2 class="schild" id="ueTitel" data-t="ueTitel">Über uns</h2>
+<div class="spalten drei">
+<div><h3 data-t="ue1t">Zwei Leute, ein Montageständer zu viel</h3><p data-t="ue1">Der Laden ist vorne, die Werkstatt hinten im Hof. Wer zum Service kommt, geht am Regal mit den Schläuchen vorbei.</p></div>
+<div><h3 data-t="ue2t">Ersatzteile an Lager</h3><p data-t="ue2">Schläuche und Pneus in den gängigen Grössen liegen bereit. Was fehlt, bestellen wir und melden uns, wenn es da ist.</p></div>
+<div><h3 data-t="ue3t">Occasionen auf Anfrage</h3><p data-t="ue3">Gebrauchte Velos richten wir selbst her. Sie stehen nicht im Shop, weil jedes anders ist. Fragen Sie im Laden nach.</p></div>
+</div>
+</div></section>
+
+<section class="weiss" id="kontakt" aria-labelledby="koTitel"><div class="w">
+<h2 class="schild links" id="koTitel" data-t="koTitel">Kontakt und Abholung</h2>
+<div class="spalten">
+<div><p><strong>Velo Lindenrain</strong> <span data-t="erfunden">(erfunden)</span><br>Musterstrasse 21<br>4500 Solothurn</p>
+<p data-t="koTel">Telefon und E-Mail stehen im echten Shop hier. Im Muster sind sie weggelassen.</p></div>
+<div><h3 data-t="koZeiten">Öffnungszeiten</h3>
+<dl class="zeiten"><dt data-t="z1">Di–Fr</dt><dd>8.00–12.00, 13.30–18.30</dd><dt data-t="z2">Sa</dt><dd>9.00–16.00</dd><dt data-t="z3">So, Mo</dt><dd data-t="z3v">geschlossen</dd></dl>
+<p data-t="koAbh">Online bestellte Ware liegt ab dem nächsten Öffnungstag an der Kasse bereit.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="w">
+<p data-t="fuss">Gestaltungsbeispiel von Georg Solutions, mit KI-Unterstützung erstellt. Erfundener Betrieb, erfundene Preise.</p>
+<p><span data-t="fussPreise">Preise in CHF inkl. MWST.</span> <a href="../../webseiten.html#beispiele" data-t="zurueck">Zurück zu den Beispielen</a></p>
+</div> <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a></footer>
+
+<dialog id="korb" aria-labelledby="korbTitel"><div class="korbinnen">
+<div class="korbkopf"><h2 id="korbTitel" data-t="korbTitel" style="font-size:1.5rem">Ihr Warenkorb</h2><button class="zu" type="button" id="korbZu" data-t="schliessen">Schliessen</button></div>
+<ul class="posten" id="posten"></ul>
+<fieldset class="wahl"><legend data-t="lieferung">Lieferung</legend>
+<label><input type="radio" name="versand" value="abholung" checked> <span><span data-t="abholung">Abholung im Laden</span> – <span data-t="gratis">gratis</span></span></label>
+<label><input type="radio" name="versand" value="post"> <span><span data-t="post">Post A-Post</span> – CHF 9.00, <span data-t="postGratis">gratis ab CHF 100</span></span></label>
+</fieldset>
+<div><label for="code" style="font-weight:700" data-t="codeLabel">Gutscheincode</label>
+<div class="code"><input id="code" autocomplete="off" aria-describedby="codeMeldung codeTipp"><button type="button" id="codeLos" data-t="einloesen">Einlösen</button></div>
+<p class="meldung" id="codeMeldung" role="status"></p>
+<p class="tipp" id="codeTipp" data-t="codeTipp">Im Muster funktioniert der Code MUSTER10 (10 %, nicht auf Geschenkgutscheine).</p></div>
+<dl class="summen">
+<dt data-t="zwischensumme">Zwischensumme</dt><dd id="sZwischen">CHF 0.00</dd>
+<dt data-t="rabatt">Rabatt</dt><dd id="sRabatt">– CHF 0.00</dd>
+<dt data-t="versand">Versand</dt><dd id="sVersand">CHF 0.00</dd>
+<dt class="total" data-t="total">Total inkl. MWST</dt><dd class="total" id="sTotal" aria-live="polite" aria-atomic="true">CHF 0.00</dd>
+</dl>
+<button class="kasse" type="button" id="kasse" data-t="kasse">Bezahlen mit TWINT oder Karte</button>
+<p class="attrappe" id="attrappe" role="status" hidden></p>
+</div></dialog>
+
+<script>
+"use strict";
+/* ---------- Texte DE / FR ---------- */
+const T={de:{navAria:"Hauptnavigation",navLaden:"Laden",navWerkstatt:"Werkstatt",navUeber:"Über uns",navKontakt:"Kontakt",korb:"Warenkorb",
+heroTitel:"Laden und Werkstatt an der Musterstrasse",heroText:"Schläuche, Licht, Schlösser und Taschen online bestellen und im Laden abholen oder per Post erhalten. Ihr Velo bringen Sie zum Service in die Werkstatt nebenan.",
+m1:"TWINT oder Karte",m2:"Abholung gratis",m3:"Post gratis ab CHF 100",m4:"Geschenkgutscheine",sLaden:"Laden",sLadenK:"16 Artikel online",sWerkstatt:"Werkstatt",sWerkstattK:"Service ab CHF 89",sKontakt:"Abholung & Kontakt",
+ladenTitel:"Laden",sucheLabel:"Suchen",suchePh:"z. B. Schlauch, Licht, Pumpe",filterLegend:"Kategorie",
+wsTitel:"Werkstatt und Service",wsText:"Velos aller Marken, auch E-Bikes. Bringen Sie Ihr Velo zwischen 8 und 10 Uhr vorbei, Sie erhalten bei der Annahme einen Kostenvoranschlag.",wsCaption:"Preise Werkstatt",wsArbeit:"Arbeit",wsPreis:"Preis",
+w1:"Kleiner Service",w1k:"Schaltung und Bremsen einstellen, Kette ölen, Pneudruck",w2:"Grosser Service",w2k:"Velo zerlegt reinigen, Lager prüfen, Verschleissteile nach Absprache",w3:"Platten flicken",w3k:"Schlauch inklusive, meist am selben Tag",w4:"E-Bike-Check",w4k:"Akku und Motor auslesen, Software aktualisieren",
+wsGutTitel:"Service verschenken",wsGutText:"Den kleinen Service gibt es als Gutschein im Laden. Er gilt zwei Jahre und kann auf jede Werkstattarbeit angerechnet werden.",wsGutLink:"Zu den Gutscheinen",
+ueTitel:"Über uns",ue1t:"Zwei Leute, ein Montageständer zu viel",ue1:"Der Laden ist vorne, die Werkstatt hinten im Hof. Wer zum Service kommt, geht am Regal mit den Schläuchen vorbei.",ue2t:"Ersatzteile an Lager",ue2:"Schläuche und Pneus in den gängigen Grössen liegen bereit. Was fehlt, bestellen wir und melden uns, wenn es da ist.",ue3t:"Occasionen auf Anfrage",ue3:"Gebrauchte Velos richten wir selbst her. Sie stehen nicht im Shop, weil jedes anders ist. Fragen Sie im Laden nach.",
+koTitel:"Kontakt und Abholung",erfunden:"(erfunden)",koTel:"Telefon und E-Mail stehen im echten Shop hier. Im Muster sind sie weggelassen.",koZeiten:"Öffnungszeiten",z1:"Di–Fr",z2:"Sa",z3:"So, Mo",z3v:"geschlossen",koAbh:"Online bestellte Ware liegt ab dem nächsten Öffnungstag an der Kasse bereit.",
+fuss:"Gestaltungsbeispiel von Georg Solutions, mit KI-Unterstützung erstellt. Erfundener Betrieb, erfundene Preise.",fussPreise:"Preise in CHF inkl. MWST.",zurueck:"Zurück zu den Beispielen",
+korbTitel:"Ihr Warenkorb",schliessen:"Schliessen",lieferung:"Lieferung",abholung:"Abholung im Laden",gratis:"gratis",post:"Post A-Post",postGratis:"gratis ab CHF 100",
+codeLabel:"Gutscheincode",einloesen:"Einlösen",codeTipp:"Im Muster funktioniert der Code MUSTER10 (10 %, nicht auf Geschenkgutscheine).",zwischensumme:"Zwischensumme",rabatt:"Rabatt",versand:"Versand",total:"Total inkl. MWST",kasse:"Bezahlen mit TWINT oder Karte",
+k_alle:"Alle",k_licht:"Licht",k_schloss:"Schlösser",k_reifen:"Pneus & Schläuche",k_werkzeug:"Werkzeug & Pflege",k_taschen:"Taschen",k_zubehoer:"Zubehör",k_gutschein:"Gutscheine",
+inKorb:n=>n+" in den Warenkorb",dazu:"In den Korb",treffer:(n)=>n===1?"1 Artikel":n+" Artikel",keine:q=>"Keine Artikel gefunden"+(q?" für «"+q+"»":"")+". Versuchen Sie ein anderes Wort oder «Alle».",
+leer:"Der Warenkorb ist leer.",weniger:n=>"Eins weniger: "+n,mehr:n=>"Eins mehr: "+n,menge:"Menge",entfernen:"Entfernen",
+codeOk:p=>"Code MUSTER10 eingelöst: "+p+" % Rabatt.",codeLeer:"Bitte geben Sie einen Code ein.",codeFalsch:c=>"Den Code «"+c+"» kennen wir nicht. Prüfen Sie die Schreibweise.",codeNurGut:"Der Code gilt nicht für Geschenkgutscheine. Im Warenkorb liegen nur Gutscheine.",
+status:(n,t)=>n+" Artikel im Warenkorb, Total "+t,attrappe:"Im Muster kann nichts bestellt werden. Im echten Shop öffnet sich hier die Zahlung mit TWINT oder Karte.",gratisV:"gratis"},
+fr:{navAria:"Navigation principale",navLaden:"Boutique",navWerkstatt:"Atelier",navUeber:"Qui sommes-nous",navKontakt:"Contact",korb:"Panier",
+heroTitel:"Boutique et atelier à la Musterstrasse",heroText:"Commandez chambres à air, éclairage, cadenas et sacoches en ligne, puis retirez-les en boutique ou recevez-les par la Poste. Pour le service, amenez votre vélo à l’atelier d’à côté.",
+m1:"TWINT ou carte",m2:"Retrait gratuit",m3:"Poste gratuite dès CHF 100",m4:"Bons cadeaux",sLaden:"Boutique",sLadenK:"16 articles en ligne",sWerkstatt:"Atelier",sWerkstattK:"Service dès CHF 89",sKontakt:"Retrait & contact",
+ladenTitel:"Boutique",sucheLabel:"Rechercher",suchePh:"p. ex. chambre à air, lampe",filterLegend:"Catégorie",
+wsTitel:"Atelier et service",wsText:"Vélos de toutes marques, y compris vélos électriques. Déposez votre vélo entre 8 et 10 heures, vous recevez un devis à la réception.",wsCaption:"Tarifs de l’atelier",wsArbeit:"Travail",wsPreis:"Prix",
+w1:"Petit service",w1k:"Régler dérailleur et freins, huiler la chaîne, pression des pneus",w2:"Grand service",w2k:"Vélo démonté et nettoyé, contrôle des roulements, pièces d’usure après accord",w3:"Réparer une crevaison",w3k:"Chambre à air comprise, souvent le jour même",w4:"Contrôle vélo électrique",w4k:"Lire batterie et moteur, mettre à jour le logiciel",
+wsGutTitel:"Offrir un service",wsGutText:"Le petit service existe en bon cadeau dans la boutique. Il est valable deux ans et peut être déduit de tout travail d’atelier.",wsGutLink:"Vers les bons cadeaux",
+ueTitel:"Qui sommes-nous",ue1t:"Deux personnes, un pied d’atelier de trop",ue1:"La boutique est devant, l’atelier derrière dans la cour. Qui vient pour un service passe devant l’étagère des chambres à air.",ue2t:"Pièces en stock",ue2:"Chambres à air et pneus des tailles courantes sont prêts. Ce qui manque, nous le commandons et vous avertissons à l’arrivée.",ue3t:"Occasions sur demande",ue3:"Nous remettons nous-mêmes en état les vélos d’occasion. Ils ne sont pas dans la boutique en ligne, car chacun est différent.",
+koTitel:"Contact et retrait",erfunden:"(fictif)",koTel:"Téléphone et e-mail figurent ici dans la vraie boutique. Ils sont omis dans l’exemple.",koZeiten:"Heures d’ouverture",z1:"ma–ve",z2:"sa",z3:"di, lu",z3v:"fermé",koAbh:"Les achats en ligne sont prêts à la caisse dès le jour d’ouverture suivant.",
+fuss:"Exemple de conception par Georg Solutions, réalisé avec l’aide de l’IA. Commerce fictif, prix fictifs.",fussPreise:"Prix en CHF TVA incluse.",zurueck:"Retour aux exemples",
+korbTitel:"Votre panier",schliessen:"Fermer",lieferung:"Livraison",abholung:"Retrait en boutique",gratis:"gratuit",post:"Poste courrier A",postGratis:"gratuit dès CHF 100",
+codeLabel:"Code de réduction",einloesen:"Appliquer",codeTipp:"Dans l’exemple, le code MUSTER10 fonctionne (10 %, pas sur les bons cadeaux).",zwischensumme:"Sous-total",rabatt:"Rabais",versand:"Envoi",total:"Total TVA incluse",kasse:"Payer avec TWINT ou carte",
+k_alle:"Tout",k_licht:"Éclairage",k_schloss:"Cadenas",k_reifen:"Pneus & chambres",k_werkzeug:"Outils & entretien",k_taschen:"Sacoches",k_zubehoer:"Accessoires",k_gutschein:"Bons cadeaux",
+inKorb:n=>"Ajouter "+n+" au panier",dazu:"Au panier",treffer:n=>n===1?"1 article":n+" articles",keine:q=>"Aucun article trouvé"+(q?" pour «"+q+"»":"")+". Essayez un autre mot ou «Tout».",
+leer:"Le panier est vide.",weniger:n=>"Un de moins : "+n,mehr:n=>"Un de plus : "+n,menge:"Quantité",entfernen:"Retirer",
+codeOk:p=>"Code MUSTER10 appliqué : "+p+" % de rabais.",codeLeer:"Veuillez saisir un code.",codeFalsch:c=>"Nous ne connaissons pas le code «"+c+"». Vérifiez l’orthographe.",codeNurGut:"Le code ne s’applique pas aux bons cadeaux. Le panier ne contient que des bons.",
+status:(n,t)=>n+" articles dans le panier, total "+t,attrappe:"Dans l’exemple, rien ne peut être commandé. Dans la vraie boutique, le paiement TWINT ou carte s’ouvre ici.",gratisV:"gratuit"}};
+
+/* ---------- Produkte (erfunden) ---------- */
+const P=[
+{id:1,kat:"licht",ic:"lampe",de:["Frontlicht USB","Akku, 400 Lumen, mit Lenkerhalter"],fr:["Phare avant USB","Batterie, 400 lumens, avec support"],preis:39.90},
+{id:2,kat:"licht",ic:"ruecklicht",de:["Rücklicht","Akku, Bremslicht-Funktion"],fr:["Feu arrière","Batterie, fonction feu stop"],preis:24.90},
+{id:3,kat:"schloss",ic:"buegel",de:["Bügelschloss","Gehärteter Stahl, 2 Schlüssel"],fr:["Cadenas en U","Acier trempé, 2 clés"],preis:69.00},
+{id:4,kat:"schloss",ic:"kette",de:["Kettenschloss 90 cm","Mit Stoffhülle, schont den Rahmen"],fr:["Cadenas chaîne 90 cm","Housse textile, protège le cadre"],preis:49.50},
+{id:5,kat:"reifen",ic:"pneu",de:["Pneu 700×35","Pannenschutz, für Stadt und Kies"],fr:["Pneu 700×35","Anti-crevaison, ville et gravier"],preis:42.00},
+{id:6,kat:"reifen",ic:"schlauch",de:["Schlauch 28 Zoll","Autoventil oder Sclaverand"],fr:["Chambre à air 28 pouces","Valve auto ou Presta"],preis:8.90},
+{id:7,kat:"reifen",ic:"flick",de:["Flickzeug","Flicken, Kleber, Pneuheber"],fr:["Kit de réparation","Rustines, colle, démonte-pneus"],preis:6.50},
+{id:8,kat:"werkzeug",ic:"pumpe",de:["Minipumpe","Passt an den Flaschenhalter"],fr:["Mini-pompe","Se fixe au porte-bidon"],preis:29.00},
+{id:9,kat:"werkzeug",ic:"tool",de:["Multitool 14 Funktionen","Inbus, Torx, Kettennieter"],fr:["Multi-outil 14 fonctions","Clés Allen, Torx, dérive-chaîne"],preis:34.90},
+{id:10,kat:"werkzeug",ic:"oel",de:["Kettenöl 100 ml","Für nasses Wetter"],fr:["Huile de chaîne 100 ml","Pour temps humide"],preis:12.50},
+{id:11,kat:"taschen",ic:"tasche",de:["Gepäckträgertasche","Wasserdicht, 20 Liter"],fr:["Sacoche de porte-bagages","Étanche, 20 litres"],preis:89.00},
+{id:12,kat:"taschen",ic:"lenker",de:["Lenkertasche","Mit Kartenfach, 5 Liter"],fr:["Sacoche de guidon","Avec porte-carte, 5 litres"],preis:54.00},
+{id:13,kat:"zubehoer",ic:"klingel",de:["Klingel Messing","Heller Ton, für 22-mm-Lenker"],fr:["Sonnette laiton","Son clair, guidon 22 mm"],preis:14.90},
+{id:14,kat:"zubehoer",ic:"flasche",de:["Trinkflasche 0,75 l","Ohne Weichmacher"],fr:["Bidon 0,75 l","Sans plastifiants"],preis:16.00},
+{id:15,kat:"gutschein",ic:"gutschein",de:["Geschenkgutschein CHF 50","Für Laden und Werkstatt, 2 Jahre gültig"],fr:["Bon cadeau CHF 50","Boutique et atelier, valable 2 ans"],preis:50.00},
+{id:16,kat:"gutschein",ic:"servicegut",de:["Gutschein Kleiner Service","Wird auf jede Werkstattarbeit angerechnet"],fr:["Bon petit service","Déductible de tout travail d’atelier"],preis:89.00}];
+const KATS=["alle","licht","schloss","reifen","werkzeug","taschen","zubehoer","gutschein"];
+const S='stroke="#1b1e22" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const IC={
+lampe:`<path d="M22 38h30l14-12v28L52 42H22z" fill="#1b1e22"/><path d="M72 30l14-6M73 40h15M72 50l14 6" stroke="#e0a800" stroke-width="3"/><path d="M36 42v18h-8" ${S}/>`,
+ruecklicht:`<rect x="32" y="22" width="30" height="50" rx="8" fill="#c8102e"/><rect x="38" y="30" width="18" height="10" rx="3" fill="#ff8a8a"/><path d="M47 72v10" ${S}/>`,
+buegel:`<path d="M30 56V36a18 18 0 0 1 36 0v20" stroke="#1b1e22" stroke-width="7" fill="none"/><rect x="22" y="54" width="52" height="14" rx="5" fill="#c8102e"/><circle cx="62" cy="61" r="3" fill="#fff"/>`,
+kette:`<g ${S}><rect x="14" y="40" width="18" height="12" rx="6"/><rect x="28" y="40" width="18" height="12" rx="6"/><rect x="42" y="40" width="18" height="12" rx="6"/></g><rect x="60" y="34" width="20" height="24" rx="4" fill="#c8102e"/>`,
+pneu:`<circle cx="48" cy="48" r="32" fill="none" stroke="#1b1e22" stroke-width="10" stroke-dasharray="5 3"/><circle cx="48" cy="48" r="22" ${S}/>`,
+schlauch:`<circle cx="48" cy="48" r="28" fill="none" stroke="#2a2d31" stroke-width="7"/><rect x="45" y="74" width="6" height="12" fill="#9aa1a8"/>`,
+flick:`<rect x="18" y="30" width="60" height="38" rx="5" fill="#e0a800"/><circle cx="36" cy="49" r="9" fill="#1b1e22"/><path d="M54 42h14M54 50h14M54 58h8" stroke="#1b1e22" stroke-width="3"/>`,
+pumpe:`<rect x="40" y="18" width="14" height="58" rx="4" fill="#9aa1a8" stroke="#1b1e22" stroke-width="3"/><path d="M34 18h26M47 76v8" ${S}/><path d="M54 70q14 0 14-14" ${S}/>`,
+tool:`<rect x="26" y="40" width="44" height="16" rx="8" fill="#1b1e22"/><path d="M34 40l-8-16M46 40l0-20M58 40l8-16" stroke="#9aa1a8" stroke-width="4" stroke-linecap="round"/>`,
+oel:`<path d="M34 34h26v44H34z" fill="#3a7d44"/><path d="M42 34v-10h10v10M47 24v-8" ${S}/><rect x="38" y="46" width="18" height="14" fill="#fff"/>`,
+tasche:`<rect x="20" y="32" width="56" height="44" rx="6" fill="#2f5d8a"/><path d="M20 46h56" stroke="#1b1e22" stroke-width="3"/><path d="M34 32v-8h28v8" ${S}/><rect x="42" y="56" width="12" height="6" fill="#e0a800"/>`,
+lenker:`<path d="M12 30h72" stroke="#1b1e22" stroke-width="5" stroke-linecap="round"/><rect x="28" y="36" width="40" height="34" rx="6" fill="#c8102e"/><rect x="34" y="42" width="28" height="12" fill="#fff" opacity=".85"/>`,
+klingel:`<circle cx="48" cy="52" r="22" fill="#d4a63a" stroke="#1b1e22" stroke-width="3"/><path d="M24 74h48M66 36l10-8" ${S}/>`,
+flasche:`<path d="M38 26h20v6l4 6v42H34V38l4-6z" fill="#e8f1f8" stroke="#1b1e22" stroke-width="3"/><path d="M44 16h8v10h-8z" fill="#1b1e22"/><path d="M34 56h28" stroke="#2f5d8a" stroke-width="6"/>`,
+gutschein:`<rect x="12" y="28" width="72" height="40" rx="4" fill="#c8102e"/><path d="M60 28v40" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><text x="34" y="54" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="Bahnschrift,Arial,sans-serif">50</text>`,
+servicegut:`<rect x="12" y="28" width="72" height="40" rx="4" fill="#1b1e22"/><path d="M60 28v40" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/><path d="M26 58l14-14m-4-4a6 6 0 1 0 8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`};
+
+/* ---------- Rechenlogik ---------- */
+const VERSAND_POST=9, GRATIS_AB=100, CODES={MUSTER10:10};
+const r5=x=>Math.round((x+1e-9)*20)/20;                 // auf 5 Rappen
+const chf=x=>"CHF "+r5(x).toFixed(2);
+function berechne(posten,code,versand){                   // posten: [{preis,menge,kat}]
+  const zwischen=r5(posten.reduce((s,p)=>s+p.preis*p.menge,0));
+  const basis=posten.filter(p=>p.kat!=="gutschein").reduce((s,p)=>s+p.preis*p.menge,0);
+  const proz=CODES[code]||0;
+  const rabatt=r5(basis*proz/100);
+  const nachRabatt=zwischen-rabatt;
+  const vk=(versand==="post"&&posten.length&&nachRabatt<GRATIS_AB)?VERSAND_POST:0;
+  return {zwischen,rabatt,versand:vk,total:r5(nachRabatt+vk)};
+}
+/* Selbstprüfung (Konsole) */
+(function(){
+  const A=(p,c,v)=>berechne(p,c,v);
+  console.assert(r5(1.02)===1.00&&r5(1.03)===1.05&&r5(1.075)===1.10&&r5(22.41)===22.40,"Rundung auf 5 Rappen");
+  let x=A([{preis:39.9,menge:2,kat:"licht"},{preis:8.9,menge:1,kat:"reifen"}],"","abholung");
+  console.assert(x.zwischen===88.70&&x.rabatt===0&&x.versand===0&&x.total===88.70,"Abholung ohne Code",x);
+  x=A([{preis:39.9,menge:2,kat:"licht"},{preis:8.9,menge:1,kat:"reifen"}],"MUSTER10","post");
+  console.assert(x.rabatt===8.85&&x.versand===9&&x.total===88.85,"Code und Post unter 100",x);
+  x=A([{preis:120,menge:1,kat:"taschen"}],"MUSTER10","post");
+  console.assert(x.rabatt===12&&x.versand===0&&x.total===108,"Post gratis ab 100 nach Rabatt",x);
+  x=A([{preis:105,menge:1,kat:"taschen"}],"MUSTER10","post");
+  console.assert(x.rabatt===10.50&&x.versand===9&&x.total===103.50,"Rabatt drückt unter 100: Versand kostet",x);
+  x=A([{preis:50,menge:1,kat:"gutschein"},{preis:24.9,menge:1,kat:"licht"}],"MUSTER10","abholung");
+  console.assert(x.rabatt===2.50&&x.total===72.40,"Kein Rabatt auf Gutscheine",x);
+  x=A([],"MUSTER10","post");
+  console.assert(x.total===0&&x.versand===0,"Leerer Korb kostet nichts",x);
+})();
+
+/* ---------- Zustand und Anzeige ---------- */
+let sprache="de", kat="alle", korb={}, code="";
+const $=id=>document.getElementById(id);
+const t=k=>T[sprache][k];
+const name=p=>p[sprache][0];
+
+function texte(){
+  document.documentElement.lang=sprache==="de"?"de-CH":"fr-CH";
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});
+  document.querySelectorAll("[data-tp]").forEach(e=>e.placeholder=t(e.dataset.tp));
+  document.querySelectorAll("[data-t-aria]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.tAria)));
+  document.querySelectorAll(".sprache button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===sprache));
+  filterKnoepfe();zeigeProdukte();zeigeKorb(false);
+}
+function filterKnoepfe(){
+  const f=$("filter");f.querySelectorAll("button").forEach(b=>b.remove());
+  KATS.forEach(k=>{const b=document.createElement("button");b.type="button";b.textContent=t("k_"+k);b.setAttribute("aria-pressed",k===kat);
+    b.onclick=()=>{kat=k;filterKnoepfe();zeigeProdukte();f.querySelector('[aria-pressed="true"]').focus()};f.appendChild(b)});
+}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function zeigeProdukte(){
+  const q=$("suche").value.trim();const nq=norm(q);
+  const liste=P.filter(p=>(kat==="alle"||p.kat===kat)&&(!nq||norm(p.de.join(" ")+" "+p.fr.join(" ")+" "+t("k_"+p.kat)).includes(nq)));
+  $("raster").innerHTML=liste.map(p=>`<li><article class="tag"><div class="bild"><svg viewBox="0 0 96 96" aria-hidden="true">${IC[p.ic]}</svg></div>
+<p class="kat">${t("k_"+p.kat)}</p><h3>${name(p)}</h3><p class="text">${p[sprache][1]}</p>
+<div class="zeile"><span class="preis">${chf(p.preis)}</span><button class="dazu" type="button" data-id="${p.id}" aria-label="${t("inKorb")(name(p))}">${t("dazu")}</button></div></article></li>`).join("");
+  $("treffer").textContent=t("treffer")(liste.length);
+  const leer=$("leer");leer.hidden=liste.length>0;leer.textContent=liste.length?"":t("keine")(q);
+}
+function postenListe(){return Object.entries(korb).map(([id,m])=>{const p=P.find(x=>x.id==id);return {p,preis:p.preis,menge:m,kat:p.kat}})}
+function versandWahl(){return document.querySelector('input[name="versand"]:checked').value}
+function zeigeKorb(ansagen){
+  const pl=postenListe();
+  $("posten").innerHTML=pl.length?pl.map(({p,menge})=>`<li><span class="name">${name(p)}</span><span class="betrag">${chf(p.preis*menge)}</span>
+<span class="menge" role="group" aria-label="${t("menge")} ${name(p)}"><button type="button" data-minus="${p.id}" aria-label="${t("weniger")(name(p))}">−</button><output aria-label="${t("menge")}">${menge}</output><button type="button" data-plus="${p.id}" aria-label="${t("mehr")(name(p))}">+</button></span>
+<button type="button" class="weg" data-weg="${p.id}">${t("entfernen")}</button></li>`).join(""):`<li>${t("leer")}</li>`;
+  const r=berechne(pl,code,versandWahl());
+  $("sZwischen").textContent=chf(r.zwischen);
+  $("sRabatt").textContent="– "+chf(r.rabatt);
+  $("sVersand").textContent=r.versand?chf(r.versand):t("gratisV");
+  $("sTotal").textContent=chf(r.total);
+  const n=pl.reduce((s,x)=>s+x.menge,0);$("anzahl").textContent=n;
+  if(ansagen)$("korbStatus").textContent=t("status")(n,chf(r.total));
+  $("kasse").disabled=!pl.length;
+}
+function aendern(id,d){korb[id]=(korb[id]||0)+d;if(korb[id]<=0)delete korb[id];zeigeKorb(true)}
+
+/* ---------- Ereignisse ---------- */
+$("raster").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)aendern(+b.dataset.id,1)});
+$("posten").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  const id=b.dataset.plus||b.dataset.minus||b.dataset.weg;
+  if(b.dataset.plus)aendern(id,1);else if(b.dataset.minus)aendern(id,-1);else{delete korb[id];zeigeKorb(true)}
+  const z=$("posten").querySelector(`[data-${b.dataset.plus?"plus":b.dataset.minus?"minus":"x"}="${id}"]`);(z||$("korbZu")).focus()});
+$("suche").addEventListener("input",zeigeProdukte);
+document.querySelectorAll('input[name="versand"]').forEach(i=>i.addEventListener("change",()=>zeigeKorb(true)));
+function einloesen(){
+  const m=$("codeMeldung"),c=$("code").value.trim().toUpperCase();m.className="meldung";
+  if(!c){m.textContent=t("codeLeer");m.classList.add("fehler");return}
+  if(!CODES[c]){code="";m.textContent=t("codeFalsch")(c);m.classList.add("fehler");$("code").setAttribute("aria-invalid","true");zeigeKorb(true);return}
+  code=c;$("code").removeAttribute("aria-invalid");const pl=postenListe();
+  if(pl.length&&pl.every(x=>x.kat==="gutschein")){m.textContent=t("codeNurGut");m.classList.add("fehler")}
+  else{m.textContent=t("codeOk")(CODES[c]);m.classList.add("ok")}
+  zeigeKorb(true);
+}
+$("codeLos").addEventListener("click",einloesen);
+$("code").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();einloesen()}});
+$("korbAuf").addEventListener("click",()=>{$("attrappe").hidden=true;zeigeKorb(false);$("korb").showModal()});
+$("korbZu").addEventListener("click",()=>$("korb").close());
+$("korb").addEventListener("click",e=>{if(e.target===$("korb"))$("korb").close()});
+$("kasse").addEventListener("click",()=>{const a=$("attrappe");a.textContent=t("attrappe");a.hidden=false});
+$("zumGutschein").addEventListener("click",()=>{kat="gutschein";$("suche").value="";filterKnoepfe();zeigeProdukte()});
+document.querySelectorAll(".sprache button").forEach(b=>b.addEventListener("click",()=>{sprache=b.dataset.lang;texte();
+  const m=$("codeMeldung");if(m.textContent){m.textContent="";m.className="meldung"}}));
+texte();
+</script>
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Holzbau Tannzapf – Muster einer Scroll-Seite mit Preisrechner</title>
+<meta name="description" content="Muster von Georg Solutions: Ein Carport entsteht beim Scrollen, am Schluss rechnet ein Richtpreis-Rechner. Erfundener Betrieb.">
+<style>
+:root{--holz:#c98a4b;--holz-d:#8a5a2b;--nacht:#1b2421;--moos:#3f5f45;--papier:#f4efe6;--text:#f4efe6;--gelb:#f2c14e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nacht);color:var(--text);font:400 1.15rem/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--gelb)}
+:focus-visible{outline:3px solid var(--gelb);outline-offset:3px}
+.muster{background:var(--gelb);color:#1b2421;font-size:.95rem;padding:.5rem 1rem;text-align:center}
+.muster a{color:#1b2421}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem clamp(1rem,4vw,3rem)}
+.logo{font-weight:700;font-size:1.3rem;color:var(--text);text-decoration:none;letter-spacing:.02em}
+.logo span{color:var(--holz)}
+.knopf{display:inline-block;background:var(--gelb);color:#1b2421;font-weight:700;padding:.8rem 1.3rem;border-radius:.4rem;text-decoration:none}
+.knopf:hover{background:#ffd56e}
+.kopfrechts{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
+.tel{color:var(--text);font-weight:700;text-decoration:none;border-bottom:2px solid var(--holz);white-space:nowrap}
+.anfrage{background:#fff;color:#1b2421}
+.anfrage .innen{display:grid;grid-template-columns:1.3fr 1fr;gap:2.5rem}
+.anfrage label{display:block;font-weight:700;color:var(--moos);margin-top:1rem}
+.anfrage input,.anfrage textarea{width:100%;font:inherit;padding:.6rem;border:2px solid #cfc3ae;border-radius:.4rem;margin-top:.3rem;background:#fff}
+.anfrage button{border:0;font:inherit;cursor:pointer;margin-top:1.2rem}
+.notiz{font-size:.95rem;color:#5a5348}
+.platzhalter{border:2px dashed #cfc3ae;border-radius:.5rem;padding:1.2rem;color:#5a5348;text-align:center;margin-top:1rem}
+.anfrage a:not(.knopf){color:var(--moos)}
+.buehne{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding:0 clamp(1rem,4vw,3rem)}
+.bild{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.bild svg{width:100%;max-height:80vh}
+.schritte{padding:30vh 0}
+.schritt{min-height:80vh;display:flex;flex-direction:column;justify-content:center;max-width:26rem}
+.schritt .nr{font-size:.95rem;color:var(--holz);font-weight:700;letter-spacing:.08em}
+h1,h2{font-family:Rockwell,"Roboto Slab",Georgia,serif;line-height:1.1;margin:.3rem 0}
+h1{font-size:clamp(2.4rem,6vw,4rem)}
+h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+p{margin:.6rem 0 0}
+/* Szenen: jede Stufe blendet ihre Teile ein */
+.t{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s}
+[data-stufe="1"] .s1,[data-stufe="2"] .s1,[data-stufe="2"] .s2,[data-stufe="3"] .s1,[data-stufe="3"] .s2,[data-stufe="3"] .s3,
+[data-stufe="4"] .t,[data-stufe="5"] .t{opacity:1;transform:none}
+.nachtlicht{transition:opacity 1s;opacity:0}
+[data-stufe="5"] .nachtlicht{opacity:1}
+.rechner{background:var(--papier);color:#1b2421;padding:clamp(1.5rem,5vw,3.5rem) clamp(1rem,4vw,3rem)}
+.rechner .innen{max-width:44rem;margin:0 auto}
+.rechner h2{color:var(--moos)}
+fieldset{border:0;padding:0;margin:1.4rem 0 0}
+legend{font-weight:700;color:var(--moos);margin-bottom:.3rem}
+.wahl{display:flex;flex-wrap:wrap;gap:.5rem}
+.wahl label{flex:1 1 9rem;border:2px solid #cfc3ae;border-radius:.4rem;padding:.7rem;cursor:pointer;background:#fff}
+.wahl label:has(input:checked){border-color:var(--holz-d);background:#fbf3e6}
+.wahl input{accent-color:var(--holz-d);margin-right:.4rem}
+.wahl small{display:block;color:#5a5348}
+.ergebnis{margin-top:1.6rem;background:var(--moos);color:#fff;padding:1.2rem 1.4rem;border-radius:.5rem}
+.ergebnis output{display:block;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:700;font-family:Rockwell,"Roboto Slab",Georgia,serif}
+.ergebnis p{margin:.3rem 0 0;font-size:1rem}
+.ergebnis .knopf{margin-top:1rem}
+footer{padding:2rem clamp(1rem,4vw,3rem);font-size:.95rem;color:#c9c2b4}
+@media (max-width:760px){
+ .buehne{display:block}
+ .bild{height:48vh;top:0;z-index:2;background:var(--nacht)}
+ .schritte{padding:2vh 0 20vh}
+ .schritt{min-height:62vh;justify-content:flex-start}
+ .anfrage .innen{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.t,.nachtlicht{transition:none}}
+</style></head><body>
+<dialog id="vorschau-hinweis" aria-labelledby="vh-titel" style="max-width:28rem;border:0;border-radius:12px;padding:1.6rem;font:17px/1.5 'Segoe UI',system-ui,sans-serif;color:#123f4d;box-shadow:0 10px 40px rgba(0,0,0,.35)">
+<h2 id="vh-titel" style="margin:0 0 .6rem;font-size:1.3rem">Noch nicht live geschaltet</h2>
+<p style="margin:0 0 1.2rem">Dies ist eine Vorschau von Georg Solutions. Einzelne Angaben wie die Adresse fehlen noch, und Aufträge nehme ich noch keine an.</p>
+<form method="dialog"><button autofocus style="font:inherit;font-weight:600;background:#123f4d;color:#fff;border:0;border-radius:8px;padding:.6rem 1.4rem;cursor:pointer">Verstanden</button></form>
+</dialog>
+<script>(function(){var d=document.getElementById("vorschau-hinweis");try{if(sessionStorage.getItem("vh"))return;sessionStorage.setItem("vh","1")}catch(e){}d.showModal()})();</script>
+
+<div class="muster">Muster von <a href="../../webseiten.html">Georg Solutions</a>: erfundener Betrieb, Preise nur zur Anschauung. Beispiel für eine <a href="../../webseiten.html#beispiele">Scroll-Seite mit Preisrechner</a>. Mit KI erstellt.</div>
+<header><a class="logo" href="#top">Holzbau <span>Tannzapf</span></a><span class="kopfrechts"><a class="tel" href="tel:0320000002">Anrufen: 032 000 00 02</a><a class="knopf" href="#rechner">Richtpreis rechnen</a></span></header>
+<main id="top">
+<div class="buehne">
+<div class="bild" aria-hidden="true">
+<svg id="szene" data-stufe="0" viewBox="0 0 400 320">
+ <!-- Boden und Plan -->
+ <rect x="0" y="250" width="400" height="70" fill="#2b3a33"/>
+ <g stroke="#f2c14e" stroke-width="1.5" stroke-dasharray="6 5" fill="none"><rect x="70" y="200" width="260" height="60"/></g>
+ <g fill="#f2c14e" font-size="11" font-family="Segoe UI,Arial"><text x="160" y="286">6,0 × 3,5 m</text></g>
+ <circle cx="70" cy="200" r="4" fill="#f2c14e"/><circle cx="330" cy="200" r="4" fill="#f2c14e"/><circle cx="70" cy="260" r="4" fill="#f2c14e"/><circle cx="330" cy="260" r="4" fill="#f2c14e"/>
+ <!-- Stufe 1: Fundament und Pfosten -->
+ <g class="t s1"><rect x="64" y="252" width="14" height="10" fill="#9aa39b"/><rect x="322" y="252" width="14" height="10" fill="#9aa39b"/><rect x="193" y="252" width="14" height="10" fill="#9aa39b"/>
+  <rect x="66" y="130" width="10" height="122" fill="#c98a4b"/><rect x="324" y="130" width="10" height="122" fill="#c98a4b"/><rect x="195" y="130" width="10" height="122" fill="#c98a4b"/></g>
+ <!-- Stufe 2: Pfetten und Sparren -->
+ <g class="t s2"><rect x="56" y="120" width="288" height="12" fill="#8a5a2b"/>
+  <g fill="#c98a4b"><rect x="60" y="108" width="6" height="14"/><rect x="100" y="108" width="6" height="14"/><rect x="140" y="108" width="6" height="14"/><rect x="180" y="108" width="6" height="14"/><rect x="220" y="108" width="6" height="14"/><rect x="260" y="108" width="6" height="14"/><rect x="300" y="108" width="6" height="14"/><rect x="334" y="108" width="6" height="14"/></g></g>
+ <!-- Stufe 3: Dach -->
+ <g class="t s3"><path d="M44 110 L356 96 L356 108 L44 122Z" fill="#3f5f45"/><path d="M44 110 L356 96" stroke="#7fa184" stroke-width="2"/></g>
+ <!-- Stufe 4: fertig mit Seitenwand und Velo -->
+ <g class="t s4"><g fill="#a8713c"><rect x="80" y="134" width="8" height="118"/><rect x="92" y="134" width="8" height="118"/><rect x="104" y="134" width="8" height="118"/><rect x="116" y="134" width="8" height="118"/></g>
+  <g stroke="#e9e2d4" stroke-width="3" fill="none"><circle cx="250" cy="236" r="14"/><circle cx="296" cy="236" r="14"/><path d="M250 236 L268 214 L290 214 L296 236 M268 214 L262 204 M286 206 L292 214"/></g></g>
+ <!-- Stufe 5: Abendlicht -->
+ <g class="nachtlicht"><path d="M200 132 L150 252 L250 252Z" fill="#f2c14e" opacity=".18"/><circle cx="200" cy="130" r="5" fill="#ffe7a3"/><circle cx="350" cy="40" r="16" fill="#e9e2d4" opacity=".8"/></g>
+</svg>
+</div>
+<div class="schritte">
+<section class="schritt" data-zu="0"><p class="nr">CARPORTS AUS SCHWEIZER HOLZ</p><h1>Zuerst kommt der Plan.</h1><p>Wir messen bei Ihnen aus, stecken ab und zeichnen. Erst wenn der Plan stimmt, wird Holz bestellt.</p></section>
+<section class="schritt" data-zu="1"><p class="nr">SCHRITT 1</p><h2>Feste Füsse.</h2><p>Punktfundamente statt Betonplatte: Der Boden bleibt, wie er ist, und das Regenwasser versickert.</p></section>
+<section class="schritt" data-zu="2"><p class="nr">SCHRITT 2</p><h2>Das Gerippe steht an einem Tag.</h2><p>Abgebunden wird in der Werkstatt. Auf Ihrem Platz schrauben wir nur noch zusammen.</p></section>
+<section class="schritt" data-zu="3"><p class="nr">SCHRITT 3</p><h2>Ein Dach, das grün werden darf.</h2><p>Auf Wunsch mit Begrünung: kühler im Sommer, und es sieht vom Küchenfenster aus schöner aus.</p></section>
+<section class="schritt" data-zu="4"><p class="nr">FERTIG</p><h2>Platz für Auto, Velo und Holz.</h2><p>Die Seitenwand aus Lärche schützt vor Wind und Schlagregen.</p></section>
+<section class="schritt" data-zu="5"><p class="nr">AM ABEND</p><h2>Licht an, wenn Sie heimkommen.</h2><p>Eine Leuchte mit Bewegungsmelder ist bei jedem Carport dabei.</p><p><a class="knopf" href="#rechner">Was kostet meiner?</a></p></section>
+</div>
+</div>
+
+<section class="rechner" id="rechner"><div class="innen">
+<h2>Ihr Richtpreis in 20 Sekunden</h2>
+<p>Drei Fragen, dann sehen Sie, womit Sie rechnen können. Den genauen Preis nennen wir nach der Besichtigung.</p>
+<form id="form" onsubmit="return false">
+<fieldset><legend>Für wie viele Autos?</legend><div class="wahl">
+<label><input type="radio" name="groesse" value="9800" checked>Ein Auto<small>ca. 3,5 × 6 m</small></label>
+<label><input type="radio" name="groesse" value="15800">Zwei Autos<small>ca. 6 × 6 m</small></label></div></fieldset>
+<fieldset><legend>Welches Dach?</legend><div class="wahl">
+<label><input type="radio" name="dach" value="0" checked>Flachdach<small>Blech</small></label>
+<label><input type="radio" name="dach" value="0.18">Gründach<small>mit Begrünung</small></label></div></fieldset>
+<fieldset><legend>Was soll dazu?</legend><div class="wahl">
+<label><input type="checkbox" name="extra" value="2200">Seitenwand<small>Lärche</small></label>
+<label><input type="checkbox" name="extra" value="3400">Geräteraum<small>abschliessbar</small></label></div></fieldset>
+</form>
+<div class="ergebnis" aria-live="polite"><output id="preis">CHF 9'000 – 11'000</output>
+<p>Richtpreis inkl. Montage, ohne Baubewilligung. Erfundene Zahlen, nur für dieses Muster.</p>
+<a class="knopf" href="#anfrage">Gratis Besichtigung abmachen</a></div>
+</div></section>
+
+<section class="rechner anfrage" id="anfrage"><div class="innen">
+<div>
+<h2>Offerte anfragen</h2>
+<p class="notiz">Im Beispiel ohne Versand: Es wird nichts gesendet und nichts gespeichert.</p>
+<form onsubmit="document.getElementById('antwort').textContent='Beispiel: Diese Anfrage wird nicht gesendet.';return false">
+<label for="an-name">Name</label><input id="an-name" name="name" autocomplete="name" required>
+<label for="an-kontakt">Telefon oder E-Mail</label><input id="an-kontakt" name="kontakt" required>
+<label for="an-was">Was planen Sie? (z. B. Carport für ein Auto, Platz ca. 3,5 × 6 m)</label><textarea id="an-was" name="was" rows="4" required></textarea>
+<label for="an-foto">Foto vom Platz anhängen (freiwillig)</label><input id="an-foto" name="foto" type="file" accept="image/*">
+<button class="knopf" type="submit">Anfrage senden (Beispiel)</button>
+<p id="antwort" class="notiz" role="status"></p>
+</form>
+</div>
+<div>
+<h2>So finden Sie uns</h2>
+<p>Musterweg 9, 4500 Solothurn<br><a href="https://www.openstreetmap.org/search?query=Musterwil">Auf der Karte zeigen</a></p>
+<p>Telefon <a href="tel:0320000002">032 000 00 02</a><br>Montag bis Freitag, 7–17 Uhr</p>
+<h2>Bewertungen</h2>
+<p class="platzhalter">Hier erscheinen Ihre Google-Bewertungen.<br>Im Beispiel bleibt der Platz leer, weil der Betrieb erfunden ist.</p>
+</div>
+</div></section>
+</main>
+<footer>Holzbau Tannzapf (erfunden), Musterweg 9, 4500 Solothurn · <a href="../rechtliches.html#impressum">Impressum</a> · <a href="../rechtliches.html#datenschutz">Datenschutz</a><br>Gestaltungsbeispiel von Georg Solutions, mit KI-Unterstützung erstellt.</footer>
+<script>
+(function(){
+var szene=document.getElementById('szene');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)szene.dataset.stufe=e.target.dataset.zu;});},{rootMargin:matchMedia('(max-width:760px)').matches?'-58% 0px -32% 0px':'-45% 0px -45% 0px'});
+document.querySelectorAll('.schritt').forEach(function(s){io.observe(s);});
+var f=document.getElementById('form');
+function chf(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"'");}
+function rechne(){
+ var b=+f.querySelector('[name=groesse]:checked').value;
+ b*=1+(+f.querySelector('[name=dach]:checked').value);
+ f.querySelectorAll('[name=extra]:checked').forEach(function(x){b+=+x.value;});
+ // Spanne ±10 %, auf 500 gerundet
+ var r=function(v){return Math.round(v/500)*500;};
+ document.getElementById('preis').textContent='CHF '+chf(r(b*.92))+' – '+chf(r(b*1.12));
+}
+f.addEventListener('change',rechne);rechne();
+})();
+</script>
+</body></html>
